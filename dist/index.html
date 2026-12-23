@@ -1,0 +1,4385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LenCraft Studio — Scan Vật Thể & Hướng Dẫn Móc/Đan Len</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-soft: #f5efe6;
+  --border: #e6dccf;
+  --text: #2a241f;
+  --text-muted: #6c6157;
+  --primary: #c85a32;
+  --primary-hover: #ad4924;
+  --primary-soft: #fbeae2;
+  --sage: #4f772d;
+  --sage-soft: #e8f1e1;
+  --amber: #d48c2a;
+  --amber-soft: #fdf3e1;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 24px rgba(42, 36, 31, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--surface-soft);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.nav-tab {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nav-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(42, 36, 31, 0.08);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Buttons & Inputs */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.input,
+select.input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+
+.badge-warm {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-sage {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.badge-amber {
+  background: var(--amber-soft);
+  color: #9e6211;
+}
+
+/* Capture & Preview */
+.capture-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.camera-box {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #1a1715;
+}
+
+.camera-box video {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.camera-controls {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  background: #241f1c;
+}
+
+.scan-preview-box {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.scan-preview-box.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.drop-zone {
+  text-align: center;
+  padding: 20px 14px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.drop-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.canvas-wrap {
+  width: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.vision-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Presets */
+.sub-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.preset-btn strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.preset-btn span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Config & Segmented */
+.config-block,
+.parts-editor-block {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.config-block h3,
+.parts-editor-block h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.form-row {
+  margin-bottom: 10px;
+}
+
+.form-row label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-soft);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Parts Editor */
+.parts-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.blueprint-preview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.part-editor-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  background: var(--bg);
+}
+
+.part-editor-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.part-editor-top input[type="color"] {
+  width: 32px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.part-editor-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.7fr 0.6fr;
+  gap: 6px;
+}
+
+.part-editor-grid label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* Right Pattern Panel */
+.pattern-empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+
+.empty-illustration {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.project-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.project-hero h2 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.proj-summary {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 720px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.alert-warn {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: #8a530a;
+  font-size: 0.82rem;
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.stat-val {
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.prep-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.prep-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+}
+
+.palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.83rem;
+}
+
+.swatch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.gauge-info {
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.materials-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Live Counter Bar */
+.counter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #fbeae2 0%, #f5efe6 100%);
+  border: 1px solid #ecc6b7;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.counter-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+
+.counter-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-circle-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.counter-display {
+  min-width: 92px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.counter-display span {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.counter-display small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Required Stitches */
+.required-stitches-bar {
+  margin-bottom: 14px;
+}
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stitch-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.stitch-chip:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Part Tabs & Rows */
+.part-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.part-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.part-tab.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+.part-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.row-item {
+  display: grid;
+  grid-template-columns: 28px 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.row-item:hover {
+  border-color: var(--primary);
+}
+
+.row-item.active-row {
+  border-color: var(--primary);
+  background: #fff8f5;
+  box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.15);
+}
+
+.row-item.done-row {
+  background: #f6faf3;
+  border-color: #cfe0c3;
+  opacity: 0.82;
+}
+
+.row-item.done-row .row-instr {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.row-label {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--primary);
+}
+
+.row-instr {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.row-note {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.76rem;
+  color: var(--sage);
+  margin-top: 2px;
+}
+
+.row-count-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+}
+
+/* Assembly */
+.assembly-card {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.assembly-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.assembly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assembly-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+/* Stitch Library */
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.library-header h2 {
+  margin: 0 0 4px;
+}
+
+.library-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.library-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.stitch-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.stitch-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.stitch-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.stitch-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.stitch-card-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.stitch-card-svg {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 24, 19, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-sm {
+  max-width: 440px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 0;
+  background: var(--surface-soft);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.modal-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.stitch-steps-ol {
+  padding-left: 20px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.stitch-steps-ol li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1024px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .prep-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 14px;
+  }
+  .part-editor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row-item {
+    grid-template-columns: 24px 56px minmax(0, 1fr);
+  }
+  .row-count-pill {
+    grid-column: 3;
+    justify-self: start;
+  }
+}
+
+/* Visual Symbol Strips, 3D Layer Map & Interactive Video Player */
+.part-visual-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 225px;
+  gap: 14px;
+  align-items: start;
+}
+
+.part-visual-map {
+  position: sticky;
+  top: 78px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: center;
+}
+
+.part-visual-caption {
+  margin-bottom: 6px;
+}
+
+.part-visual-caption strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.part-visual-caption small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.symbol-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sym-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+
+.sym-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sym-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease;
+}
+
+.sym-icon:hover,
+.sym-pill:hover {
+  transform: scale(1.08);
+}
+
+.sym-pill {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sym-repeat {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0 3px;
+}
+
+.assembly-visual-box {
+  margin-bottom: 10px;
+}
+
+/* Interactive Video Player inside Modal */
+.video-player {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+}
+
+.video-phase-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(42, 36, 31, 0.84);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.video-caption {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.video-scrubber {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.video-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-btns-left {
+  display: flex;
+  gap: 6px;
+}
+
+.storyboard-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.storyboard-step {
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+
+.storyboard-step.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.storyboard-step strong {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--primary);
+}
+
+.storyboard-step span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .part-visual-layout {
+    grid-template-columns: 1fr;
+  }
+  .part-visual-map {
+    position: static;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+          <circle cx="18" cy="18" r="15" fill="#C85A32" />
+          <path d="M8 14c6-4 14-4 20 0M6 19c8-3 16-3 24 0M9 24c6-2 12-2 18 0" stroke="#FBF8F3" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 8c3 7 3 13 0 20M24 8c-3 7-3 13 0 20" stroke="#FDE4D8" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <h1>LenCraft Studio</h1>
+        <p class="brand-sub">Scan vật thể 3D → Sinh chart móc &amp; đan len từng bước</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="scanner" role="tab" aria-selected="true">
+        <span>📷</span> Scan &amp; Tạo Chart
+      </button>
+      <button class="nav-tab" data-tab="stitches" role="tab" aria-selected="false">
+        <span>🧶</span> Học Mũi Cơ Bản → Nâng Cao
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn-open-settings" class="btn btn-ghost" title="Cài đặt Gemini AI &amp; chế độ phân tích">
+        ⚙️ <span id="ai-status-badge">Chế độ Offline CV</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SCANNER & PATTERN STUDIO -->
+    <section id="tab-scanner" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- LEFT COLUMN: SCAN & OBJECT DECOMPOSITION -->
+        <aside class="panel scan-panel">
+          <div class="panel-header">
+            <h2>1. Quét hoặc chọn vật thể</h2>
+            <span class="badge badge-warm">Ưu tiên MVP</span>
+          </div>
+
+          <div class="capture-actions">
+            <label class="btn btn-primary upload-btn">
+              <input id="file-input" type="file" accept="image/*" hidden />
+              📁 Tải ảnh lên
+            </label>
+            <button id="btn-camera-toggle" class="btn btn-secondary">
+              📷 Mở Camera
+            </button>
+          </div>
+
+          <!-- Camera Preview Box -->
+          <div id="camera-box" class="camera-box hidden">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-controls">
+              <button id="btn-snap-photo" class="btn btn-primary">📸 Chụp &amp; Phân tích</button>
+              <button id="btn-camera-close" class="btn btn-ghost">Đóng</button>
+            </div>
+          </div>
+
+          <!-- Image Preview + CV Overlay -->
+          <div id="scan-preview-box" class="scan-preview-box">
+            <div id="drop-zone" class="drop-zone">
+              <div class="drop-icon">🪴</div>
+              <p><strong>Kéo thả ảnh vật thể</strong> (cốc, trái cây, thú bông, mũ...) hoặc chọn mẫu thử nhanh bên dưới.</p>
+              <small>Hỗ trợ phân tích ngoại tuyến bằng OpenCV hoặc Gemini Vision AI</small>
+            </div>
+            <div id="canvas-wrap" class="canvas-wrap hidden">
+              <canvas id="scan-canvas"></canvas>
+              <div id="vision-badges" class="vision-badges"></div>
+            </div>
+          </div>
+
+          <!-- Quick Demo Presets -->
+          <div class="presets-block">
+            <div class="sub-label">Mẫu vật thể thử nhanh (1 chạm):</div>
+            <div id="presets-list" class="presets-grid"></div>
+          </div>
+
+          <!-- Craft & Yarn Config -->
+          <div class="config-block">
+            <h3>2. Cấu hình len &amp; kỹ thuật</h3>
+            <div class="form-row">
+              <label>Kỹ thuật thực hiện</label>
+              <div class="segmented" id="craft-toggle">
+                <button type="button" class="seg-btn active" data-value="crochet">🪝 Móc len (Crochet)</button>
+                <button type="button" class="seg-btn" data-value="knitting">🥢 Đan len (Knitting)</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="yarn-select">Loại len &amp; cỡ kim</label>
+              <select id="yarn-select" class="input"></select>
+            </div>
+
+            <div class="form-row two-col">
+              <div>
+                <label for="notation-select">Ký hiệu chart</label>
+                <select id="notation-select" class="input">
+                  <option value="us">Chuẩn US (sc, inc, dec)</option>
+                  <option value="uk">Chuẩn UK (dc, inc, dec)</option>
+                  <option value="vi">Tiếng Việt (X, V, A)</option>
+                </select>
+              </div>
+              <div>
+                <label for="scale-range">Tỉ lệ kích thước: <strong id="scale-label">1.0×</strong></label>
+                <input id="scale-range" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Part Decomposition Editor -->
+          <div id="parts-editor-block" class="parts-editor-block hidden">
+            <div class="parts-editor-head">
+              <h3>3. Các khối hình học đã tách</h3>
+              <button id="btn-add-part" class="btn btn-sm btn-secondary">+ Thêm khối</button>
+            </div>
+            <div id="blueprint-preview" class="blueprint-preview"></div>
+            <div id="parts-list" class="parts-list"></div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: GENERATED STEP-BY-STEP PATTERN -->
+        <section class="panel pattern-panel">
+          <div id="pattern-empty" class="pattern-empty">
+            <div class="empty-illustration">🧶✨</div>
+            <h2>Chưa có bản hướng dẫn nào được tạo</h2>
+            <p>Hãy chụp ảnh vật thể thật, tải ảnh từ máy, hoặc bấm chọn một <strong>Mẫu thử nhanh</strong> bên trái để hệ thống phân tích hình khối và sinh chart từng hàng cho bạn.</p>
+          </div>
+
+          <div id="pattern-content" class="hidden">
+            <div class="project-hero">
+              <div>
+                <div class="hero-tags">
+                  <span id="proj-mode-badge" class="badge badge-sage">Offline CV</span>
+                  <span id="proj-craft-badge" class="badge badge-warm">Móc len</span>
+                  <span id="proj-confidence-badge" class="badge">Độ khớp 95%</span>
+                </div>
+                <h2 id="proj-title">Quả Bơ Amigurumi</h2>
+                <p id="proj-summary" class="proj-summary"></p>
+                <div id="proj-warning" class="alert-warn hidden"></div>
+              </div>
+              <div class="hero-actions">
+                <button id="btn-export-md" class="btn btn-secondary">⬇️ Xuất Chart (.md)</button>
+                <button id="btn-reset-progress" class="btn btn-ghost">↺ Đặt lại tiến độ</button>
+              </div>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="stats-strip">
+              <div class="stat-card">
+                <span class="stat-label">Tổng số mũi</span>
+                <strong id="stat-stitches" class="stat-val">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Lượng len ước tính</span>
+                <strong id="stat-yarn" class="stat-val">0g</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Số bộ phận</span>
+                <strong id="stat-parts" class="stat-val">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Thời gian dự kiến</span>
+                <strong id="stat-time" class="stat-val">0 phút</strong>
+              </div>
+            </div>
+
+            <!-- Materials & Colors -->
+            <div class="prep-grid">
+              <div class="prep-card">
+                <h4>🎨 Bảng màu len cần chuẩn bị</h4>
+                <div id="palette-list" class="palette-list"></div>
+              </div>
+              <div class="prep-card">
+                <h4>🧰 Dụng cụ &amp; Thông số Gauge</h4>
+                <div id="gauge-info" class="gauge-info"></div>
+                <ul id="materials-list" class="materials-list"></ul>
+              </div>
+            </div>
+
+            <!-- Interactive Stitch Counter Toolbar -->
+            <div class="counter-bar">
+              <div class="counter-info">
+                <span class="counter-title">Bộ đếm mũi trực tiếp</span>
+                <span id="counter-active-row" class="counter-sub">Chọn hàng bên dưới để theo dõi</span>
+              </div>
+              <div class="counter-controls">
+                <button id="btn-stitch-minus" class="btn-circle" aria-label="Giảm 1 mũi">−</button>
+                <div class="counter-display">
+                  <span id="stitch-counter-val">0</span>
+                  <small id="stitch-counter-target">/ -- mũi</small>
+                </div>
+                <button id="btn-stitch-plus" class="btn-circle btn-circle-primary" aria-label="Tăng 1 mũi">+</button>
+                <button id="btn-stitch-reset" class="btn btn-sm btn-ghost">0</button>
+              </div>
+            </div>
+
+            <!-- Required Stitches Quick Chips -->
+            <div class="required-stitches-bar">
+              <span class="sub-label">Mũi sử dụng (bấm vào từng mũi để xem hướng dẫn chi tiết):</span>
+              <div id="required-stitches-chips" class="chips-row"></div>
+            </div>
+
+            <!-- Parts Step-by-Step Guide -->
+            <div id="part-tabs" class="part-tabs"></div>
+            <div id="part-pattern-view" class="part-pattern-view"></div>
+
+            <!-- Assembly Guide -->
+            <div class="assembly-card">
+              <h3>🪡 Hướng dẫn khâu ráp &amp; hoàn thiện vật thể</h3>
+              <div id="assembly-steps" class="assembly-steps"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: STITCH LEARNING LIBRARY -->
+    <section id="tab-stitches" class="tab-panel">
+      <div class="panel stitch-library-panel">
+        <div class="library-header">
+          <div>
+            <h2>Thư viện hướng dẫn mũi Móc &amp; Đan Len</h2>
+            <p>Học chi tiết từng bước từ cơ bản đến nâng cao kèm sơ đồ kỹ thuật và mẹo thực hành.</p>
+          </div>
+          <div class="library-filters">
+            <select id="lib-craft-filter" class="input">
+              <option value="all">Tất cả kỹ thuật</option>
+              <option value="crochet">Móc len (Crochet)</option>
+              <option value="knitting">Đan len (Knitting)</option>
+            </select>
+            <select id="lib-level-filter" class="input">
+              <option value="all">Mọi cấp độ</option>
+              <option value="basic">Cơ bản</option>
+              <option value="intermediate">Trung cấp</option>
+              <option value="advanced">Nâng cao</option>
+            </select>
+          </div>
+        </div>
+        <div id="stitch-library-grid" class="stitch-library-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STITCH DETAIL MODAL -->
+  <div id="stitch-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="btn-close-stitch-modal" class="modal-close" aria-label="Đóng">✕</button>
+      <div id="stitch-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (GEMINI API KEY) -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-sm">
+      <button id="btn-close-settings-modal" class="modal-close" aria-label="Đóng">✕</button>
+      <h3>⚙️ Cài đặt AI phân tích ảnh</h3>
+      <p class="modal-desc">
+        Ứng dụng hoạt động ngay ở chế độ <strong>Offline CV (OpenCV)</strong> không cần key. Nếu muốn AI nhận diện ngữ nghĩa thông minh hơn (tự đặt tên từng bộ phận như tai, quai cốc, lá cây...), hãy dán Gemini API key vào đây (lưu cục bộ trên trình duyệt của bạn).
+      </p>
+      <div class="form-row">
+        <label for="gemini-key-input">Gemini API Key (tùy chọn)</label>
+        <input id="gemini-key-input" type="password" class="input" placeholder="AIza..." />
+      </div>
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input id="prefer-gemini-checkbox" type="checkbox" checked />
+          Ưu tiên dùng Gemini Vision khi có API key
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-clear-key" class="btn btn-ghost">Xóa key</button>
+        <button id="btn-save-settings" class="btn btn-primary">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+window.__LENCRAFT_DATA__ = {"yarn_profiles": [{"id": "milk_cotton_50g", "name_vi": "Len Milk Cotton 4 sợi (Phổ thông Amigurumi)", "hook_mm": 2.5, "needle_mm": 3.5, "sts_per_10cm": 24.0, "rows_per_10cm": 26.0, "meters_per_100g": 240.0, "yarn_cm_per_sc": 3.4, "yarn_cm_per_knit": 2.5}, {"id": "cotton_vn_1mm", "name_vi": "Sợi Cotton Việt Nam / Jeans (Móc sắc nét)", "hook_mm": 2.0, "needle_mm": 3.0, "sts_per_10cm": 27.0, "rows_per_10cm": 29.0, "meters_per_100g": 320.0, "yarn_cm_per_sc": 2.9, "yarn_cm_per_knit": 2.1}, {"id": "worsted_acrylic", "name_vi": "Len Acrylic / Len lông cừu cỡ trung (4-5mm)", "hook_mm": 4.0, "needle_mm": 4.5, "sts_per_10cm": 18.0, "rows_per_10cm": 21.0, "meters_per_100g": 190.0, "yarn_cm_per_sc": 4.6, "yarn_cm_per_knit": 3.4}, {"id": "velvet_chenille", "name_vi": "Len Nhung Đũa / Chenille (Thú bông to, mềm)", "hook_mm": 5.5, "needle_mm": 6.0, "sts_per_10cm": 12.0, "rows_per_10cm": 13.0, "meters_per_100g": 120.0, "yarn_cm_per_sc": 7.2, "yarn_cm_per_knit": 5.5}], "yarn_map": {"milk_cotton_50g": {"id": "milk_cotton_50g", "name_vi": "Len Milk Cotton 4 sợi (Phổ thông Amigurumi)", "hook_mm": 2.5, "needle_mm": 3.5, "sts_per_10cm": 24.0, "rows_per_10cm": 26.0, "meters_per_100g": 240.0, "yarn_cm_per_sc": 3.4, "yarn_cm_per_knit": 2.5}, "cotton_vn_1mm": {"id": "cotton_vn_1mm", "name_vi": "Sợi Cotton Việt Nam / Jeans (Móc sắc nét)", "hook_mm": 2.0, "needle_mm": 3.0, "sts_per_10cm": 27.0, "rows_per_10cm": 29.0, "meters_per_100g": 320.0, "yarn_cm_per_sc": 2.9, "yarn_cm_per_knit": 2.1}, "worsted_acrylic": {"id": "worsted_acrylic", "name_vi": "Len Acrylic / Len lông cừu cỡ trung (4-5mm)", "hook_mm": 4.0, "needle_mm": 4.5, "sts_per_10cm": 18.0, "rows_per_10cm": 21.0, "meters_per_100g": 190.0, "yarn_cm_per_sc": 4.6, "yarn_cm_per_knit": 3.4}, "velvet_chenille": {"id": "velvet_chenille", "name_vi": "Len Nhung Đũa / Chenille (Thú bông to, mềm)", "hook_mm": 5.5, "needle_mm": 6.0, "sts_per_10cm": 12.0, "rows_per_10cm": 13.0, "meters_per_100g": 120.0, "yarn_cm_per_sc": 7.2, "yarn_cm_per_knit": 5.5}}, "presets_summary": [{"id": "avocado", "object_name": "Quả Bơ Amigurumi", "category": "Trái cây & Móc khóa", "parts_count": 3, "colors": ["#4F772D", "#A7C957", "#6F4E37"]}, {"id": "bear_mug", "object_name": "Cốc Gấu Có Quai Đựng Bút", "category": "Đồ gia dụng & Trang trí bàn", "parts_count": 4, "colors": ["#E8D5B7", "#BC8A5F", "#BC8A5F", "#F5F0E6"]}, {"id": "cactus_pot", "object_name": "Chậu Cây Xương Rồng Mini", "category": "Cây cảnh trang trí", "parts_count": 4, "colors": ["#E76F51", "#6F4E37", "#8AB17D", "#8AB17D"]}, {"id": "beanie_hat", "object_name": "Mũ Len Beanie Pom-Pom", "category": "Phụ kiện thời trang", "parts_count": 2, "colors": ["#84B2D6", "#F5F0E6"]}], "presets_full": {"avocado": {"id": "avocado", "object_name": "Quả Bơ Amigurumi", "category": "Trái cây & Móc khóa", "confidence": 0.98, "analysis_mode": "preset", "summary_vi": "Phân tích hình khối quả bơ gồm vỏ thân thuôn dáng quả lê (ellipsoid thu nhỏ đỉnh), mặt cắt ruột xanh nhạt và hạt bơ tròn nổi 3D ở giữa.", "extra_materials": ["Mắt thú an toàn 6mm (1 cặp)", "Chỉ thêu đen khâu miệng cười"], "parts": [{"id": "shell_body", "name": "Thân vỏ quả bơ", "shape": "ellipsoid", "width_cm": 7.5, "height_cm": 10.5, "top_taper": 0.68, "quantity": 1, "color_name": "Xanh rêu", "color_hex": "#4F772D", "open_top": false, "stuffing": true, "attach_note": "Đây là phần khối chính tạo độ phồng cho quả bơ."}, {"id": "inner_flesh", "name": "Mặt ruột quả bơ", "shape": "flat_disc", "width_cm": 6.5, "height_cm": 1.2, "quantity": 1, "color_name": "Xanh lá mạ", "color_hex": "#A7C957", "open_top": false, "stuffing": false, "attach_to": "shell_body", "attach_note": "Khâu áp mặt ruột lên chính diện thân vỏ (từ hàng R4 đến R16)."}, {"id": "avocado_pit", "name": "Hạt bơ tròn", "shape": "sphere", "width_cm": 3.4, "height_cm": 3.2, "quantity": 1, "color_name": "Nâu socola", "color_hex": "#6F4E37", "open_top": false, "stuffing": true, "attach_to": "inner_flesh", "attach_note": "Nhồi ít bông rồi khâu nổi ở 1/3 dưới của mặt ruột xanh nhạt."}]}, "bear_mug": {"id": "bear_mug", "object_name": "Cốc Gấu Có Quai Đựng Bút", "category": "Đồ gia dụng & Trang trí bàn", "confidence": 0.96, "analysis_mode": "preset", "summary_vi": "Vật thể dạng hình trụ rỗng miệng (cylinder) có đường gập đáy 90°, đi kèm quai cầm chữ C dạng ống và bộ tai + mõm gấu đắp nổi.", "extra_materials": ["Tấm nhựa cứng lót đáy (tùy chọn để cốc đứng vững)", "Mắt thú 8mm (1 cặp)"], "parts": [{"id": "mug_body", "name": "Thân cốc hình trụ", "shape": "cylinder", "width_cm": 9.0, "height_cm": 10.5, "quantity": 1, "color_name": "Be sữa", "color_hex": "#E8D5B7", "open_top": true, "stuffing": false, "attach_note": "Giữ dáng trụ đứng nhờ hàng BLO ở phần chuyển tiếp đáy-thành."}, {"id": "mug_handle", "name": "Quai cầm cốc", "shape": "tube_handle", "width_cm": 2.2, "height_cm": 9.5, "quantity": 1, "color_name": "Nâu nhạt", "color_hex": "#BC8A5F", "open_top": true, "stuffing": true, "attach_to": "mug_body", "attach_note": "Uốn cong hình chữ C rồi khâu 2 đầu quai vào thân cốc tại hàng R8 và R19."}, {"id": "bear_ears", "name": "Tai gấu nhỏ", "shape": "dome", "width_cm": 3.2, "height_cm": 2.6, "quantity": 2, "color_name": "Nâu nhạt", "color_hex": "#BC8A5F", "open_top": true, "stuffing": false, "attach_to": "mug_body", "attach_note": "Gập dẹt nhẹ mép tai và khâu đối xứng hai bên miệng cốc."}, {"id": "bear_snout", "name": "Mõm gấu tròn", "shape": "flat_disc", "width_cm": 3.4, "height_cm": 1.0, "quantity": 1, "color_name": "Trắng kem", "color_hex": "#F5F0E6", "open_top": false, "stuffing": false, "attach_to": "mug_body", "attach_note": "Thêu mũi chữ T màu nâu lên giữa đĩa tròn rồi khâu vào chính diện thân cốc."}]}, "cactus_pot": {"id": "cactus_pot", "object_name": "Chậu Cây Xương Rồng Mini", "category": "Cây cảnh trang trí", "confidence": 0.97, "analysis_mode": "preset", "summary_vi": "Cấu trúc 4 phần tách rời: chậu hình thang ngược (frustum) rộng miệng, đĩa đất nâu, thân xương rồng bầu dục đứng và 2 nhánh phụ.", "extra_materials": ["Ít sỏi nhỏ hoặc hạt nặng lót đáy chậu (tùy chọn)"], "parts": [{"id": "pot", "name": "Chậu đất nung", "shape": "frustum", "width_cm": 6.8, "top_width_cm": 9.0, "height_cm": 7.5, "quantity": 1, "color_name": "Cam san hô", "color_hex": "#E76F51", "open_top": true, "stuffing": false, "attach_note": "Đáy nhỏ mở rộng dần lên miệng chậu; gập viền miệng ra ngoài nếu muốn tạo vành chậu."}, {"id": "soil", "name": "Lớp đất mặt chậu", "shape": "flat_disc", "width_cm": 8.4, "height_cm": 1.0, "quantity": 1, "color_name": "Nâu socola", "color_hex": "#6F4E37", "open_top": false, "stuffing": false, "attach_to": "pot", "attach_note": "Nhồi bông vào chậu rồi khâu vòng đĩa đất sát dưới mép miệng chậu 1 hàng."}, {"id": "cactus_stem", "name": "Thân xương rồng chính", "shape": "ellipsoid", "width_cm": 5.8, "height_cm": 9.5, "top_taper": 0.92, "quantity": 1, "color_name": "Xanh bơ", "color_hex": "#8AB17D", "open_top": false, "stuffing": true, "attach_to": "soil", "attach_note": "Khâu đứng thẳng vào chính tâm đĩa đất nâu."}, {"id": "cactus_arms", "name": "Nhánh xương rồng", "shape": "tube_handle", "width_cm": 2.8, "height_cm": 4.8, "quantity": 2, "color_name": "Xanh bơ", "color_hex": "#8AB17D", "open_top": true, "stuffing": true, "attach_to": "cactus_stem", "attach_note": "Khâu nghiêng 45° hướng lên trên ở hai bên thân chính (lệch độ cao nhẹ cho tự nhiên)."}]}, "beanie_hat": {"id": "beanie_hat", "object_name": "Mũ Len Beanie Pom-Pom", "category": "Phụ kiện thời trang", "confidence": 0.95, "analysis_mode": "preset", "summary_vi": "Dạng mái vòm tròn đều (dome) mở rộng từ đỉnh đầu xuống vành mũ, kết hợp quả bông tròn (sphere) gắn chóp.", "extra_materials": ["Dụng cụ làm pom-pom (nếu muốn làm quả bông tua rua thay vì móc tròn)"], "parts": [{"id": "hat_crown", "name": "Thân mũ vòm", "shape": "dome", "width_cm": 19.0, "height_cm": 18.0, "quantity": 1, "color_name": "Xanh dương pastel", "color_hex": "#84B2D6", "open_top": true, "stuffing": false, "attach_note": "Có thể móc thêm 4-5 hàng gân BLO ở vành dưới để tạo bo mũ ôm đầu."}, {"id": "pom_pom", "name": "Quả bông chóp mũ", "shape": "sphere", "width_cm": 5.0, "height_cm": 5.0, "quantity": 1, "color_name": "Trắng kem", "color_hex": "#F5F0E6", "open_top": false, "stuffing": true, "attach_to": "hat_crown", "attach_note": "Khâu cố định chắc chắn ngay tại tâm vòng tròn ma thuật trên đỉnh mũ."}]}}, "shapes": [{"id": "sphere", "name": "Khối cầu tròn (Sphere)"}, {"id": "ellipsoid", "name": "Khối bầu dục / quả lê (Ellipsoid)"}, {"id": "cylinder", "name": "Khối trụ đứng (Cylinder)"}, {"id": "frustum", "name": "Chậu / ly loe miệng (Frustum)"}, {"id": "cone", "name": "Chóp nón (Cone)"}, {"id": "dome", "name": "Mái vòm / mũ (Dome)"}, {"id": "flat_disc", "name": "Đĩa tròn dẹt (Flat Disc)"}, {"id": "flat_rect", "name": "Tấm chữ nhật phẳng (Flat Rect)"}, {"id": "tube_handle", "name": "Quai / ống tay chân (Tube)"}, {"id": "ear_triangle", "name": "Tai / tam giác nhọn (Ear/Triangle)"}], "stitches": [{"id": "ch", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "ch", "uk": "ch", "vi_short": "Bính (b)", "name_vi": "Mũi Bính (Chain)", "name_en": "Chain Stitch", "summary_vi": "Nền tảng của hầu hết các sản phẩm móc phẳng và tạo độ cao đầu hàng.", "steps_vi": ["Tạo nút thắt trượt (slip knot) và đặt vòng sợi lên kim móc.", "Quấn sợi qua đầu kim từ sau ra trước (yarn over - YO).", "Dùng móc kim kéo sợi vừa quấn chui qua vòng đang có trên kim.", "Lặp lại đều tay để tạo dây bính; giữ lực tay vừa phải để mũi không quá chặt."], "tips_vi": "Không siết quá chặt nút bính đầu tiên nếu bạn cần móc quay lại vào dây bính đó.", "diagram_type": "ch"}, {"id": "MR", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "MR", "uk": "MR", "vi_short": "VTMT", "name_vi": "Vòng tròn ma thuật (Magic Ring)", "name_en": "Magic Ring / Adjustable Loop", "summary_vi": "Kỹ thuật bắt đầu móc tròn khít tâm, không để lại lỗ hở — bắt buộc cho thú bông Amigurumi.", "steps_vi": ["Quấn sợi thành chữ X quanh 2 ngón tay (ngón trỏ và ngón giữa), đầu sợi ngắn nằm dưới.", "Luồn kim móc xuống dưới nhánh sợi thứ nhất, móc lấy nhánh sợi thứ hai kéo qua tạo vòng.", "Móc 1 mũi bính (ch) để cố định vòng tròn (với mũi đơn, bính này không tính là 1 mũi).", "Móc số mũi đơn (thường là 6 sc) vào bên trong vòng tròn đôi.", "Kéo mạnh đầu sợi ngắn để siết khít tâm vòng tròn lại."], "tips_vi": "Chừa đuôi sợi ngắn dài khoảng 10-12 cm để dễ kéo siết và giấu sợi chắc chắn.", "diagram_type": "mr"}, {"id": "sc", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "sc", "uk": "dc", "vi_short": "X (Đơn)", "name_vi": "Mũi Đơn (Single Crochet)", "name_en": "Single Crochet", "summary_vi": "Mũi móc thấp, chắc và khít nhất — tạo bề mặt dày dặn cho thú bông, túi xách, giỏ.", "steps_vi": ["Đâm kim qua cả 2 cạnh chữ V của chân mũi tiếp theo.", "Quấn sợi qua kim (YO) hoặc bắt sợi dưới (YU cho bề mặt X khít) và kéo qua chân mũi → trên kim có 2 vòng.", "Quấn sợi qua kim lần nữa và kéo qua cả 2 vòng trên kim → hoàn thành 1 mũi đơn."], "tips_vi": "Với thú bông (Amigurumi), thử kỹ thuật Yarn Under (bắt sợi từ trên xuống) để mũi tạo hình chữ X cực kỳ sắc nét và ít hở bông.", "diagram_type": "sc"}, {"id": "hdc", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "hdc", "uk": "htr", "vi_short": "T (Nửa kép)", "name_vi": "Mũi Nửa Kép (Half Double Crochet)", "name_en": "Half Double Crochet", "summary_vi": "Có độ cao trung bình giữa mũi đơn và mũi kép, tạo độ mềm rủ tốt cho mũ, khăn, áo.", "steps_vi": ["Quấn sợi qua kim 1 vòng trước khi đâm kim.", "Đâm kim vào chân mũi, quấn sợi và kéo lên → trên kim có 3 vòng sợi.", "Quấn sợi qua kim và kéo 1 lượt qua cả 3 vòng trên kim."], "tips_vi": "Nhớ kéo sợi hơi cao nhẹ trước khi rút qua cả 3 vòng để mũi không bị xoắn.", "diagram_type": "hdc"}, {"id": "dc", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "dc", "uk": "tr", "vi_short": "F (Kép)", "name_vi": "Mũi Kép (Double Crochet)", "name_en": "Double Crochet", "summary_vi": "Mũi cao gấp đôi mũi đơn, giúp sản phẩm nhanh lên chiều cao, thoáng nhẹ (áo, khăn, chăn).", "steps_vi": ["Quấn sợi qua kim 1 vòng, đâm kim vào chân mũi.", "Quấn sợi và kéo qua chân mũi → trên kim có 3 vòng.", "Quấn sợi kéo qua 2 vòng đầu tiên → trên kim còn 2 vòng.", "Quấn sợi kéo qua nốt 2 vòng còn lại."], "tips_vi": "Khi móc hàng mới bằng mũi kép, thường lên 2 hoặc 3 bính làm chiều cao đầu hàng.", "diagram_type": "dc"}, {"id": "sl st", "craft": "crochet", "level": "basic", "level_vi": "Cơ bản", "us": "sl st", "uk": "sl st", "vi_short": "Trượt (sl)", "name_vi": "Mũi Trượt / Mũi Dời (Slip Stitch)", "name_en": "Slip Stitch", "summary_vi": "Dùng để kết thúc vòng, di chuyển vị trí mũi mà không tăng chiều cao, hoặc viền mép sản phẩm.", "steps_vi": ["Đâm kim qua chân mũi cần móc.", "Quấn sợi qua kim và kéo một mạch qua cả chân mũi lẫn vòng đang có sẵn trên kim."], "tips_vi": "Mũi trượt dùng kết hàng không được tính vào tổng số mũi của vòng tiếp theo.", "diagram_type": "slst"}, {"id": "inc", "craft": "crochet", "level": "intermediate", "level_vi": "Trung cấp", "us": "inc", "uk": "inc", "vi_short": "V (Tăng)", "name_vi": "Mũi Tăng (Increase)", "name_en": "Single Crochet Increase", "summary_vi": "Móc 2 mũi chung vào cùng 1 chân mũi để mở rộng chu vi hình khối.", "steps_vi": ["Đâm kim vào chân mũi, thực hiện 1 mũi đơn (sc) hoàn chỉnh.", "Đâm kim lại vào ĐÚNG chân mũi đó một lần nữa.", "Thực hiện thêm 1 mũi đơn (sc) nữa → từ 1 chân mũi đã thành 2 mũi."], "tips_vi": "Nếu các điểm tăng xếp thẳng hàng nhau qua nhiều vòng, hình tròn sẽ hơi có góc lục giác; có thể tản mũi (stagger increases) ở hàng chẵn để tròn đều.", "diagram_type": "inc"}, {"id": "dec", "craft": "crochet", "level": "intermediate", "level_vi": "Trung cấp", "us": "dec / invdec", "uk": "dec", "vi_short": "A (Giảm)", "name_vi": "Mũi Giảm Tàng Hình (Invisible Decrease)", "name_en": "Invisible Decrease", "summary_vi": "Gộp 2 chân mũi thành 1 mũi giúp thu hẹp hình khối mà không tạo lỗ hở lộ bông gòn.", "steps_vi": ["Đâm kim từ dưới lên chỉ qua cạnh trước (FLO) của chân mũi thứ nhất.", "Giữ nguyên vòng đó trên kim, xoay nhẹ mũi kim đâm tiếp qua cạnh trước (FLO) của chân mũi thứ hai.", "Quấn sợi và kéo qua 2 cạnh trước vừa bắt → trên kim có 2 vòng.", "Quấn sợi kéo qua cả 2 vòng trên kim để hoàn tất 1 mũi giảm."], "tips_vi": "Luôn dùng Invisible Decrease cho Amigurumi thay vì mũi giảm thường để bề mặt thu nhỏ mịn mượt.", "diagram_type": "dec"}, {"id": "BLO", "craft": "crochet", "level": "intermediate", "level_vi": "Trung cấp", "us": "BLO", "uk": "BLO", "vi_short": "Nửa sau (BLO)", "name_vi": "Móc Nửa Chân Mũi Sau (Back Loop Only)", "name_en": "Back Loop Only", "summary_vi": "Chỉ đâm kim vào sợi phía sau của chữ V, tạo đường gân nổi và góc gập 90° (đáy cốc, đáy chậu, gân bo).", "steps_vi": ["Nhìn đỉnh chân mũi từ trên xuống sẽ thấy hình chữ V gồm 2 sợi: sợi gần bạn (FLO) và sợi xa bạn (BLO).", "Chỉ đâm kim qua sợi phía xa bạn (Back Loop).", "Thực hiện mũi đơn/kép như bình thường; sợi phía trước (FLO) còn lại sẽ tạo thành đường viền nổi đẹp mắt."], "tips_vi": "Đây là bí quyết giúp phần đáy phẳng của cốc hoặc chậu cây dựng đứng thành vách sắc nét.", "diagram_type": "blo"}, {"id": "FLO", "craft": "crochet", "level": "intermediate", "level_vi": "Trung cấp", "us": "FLO", "uk": "FLO", "vi_short": "Nửa trước (FLO)", "name_vi": "Móc Nửa Chân Mũi Trước (Front Loop Only)", "name_en": "Front Loop Only", "summary_vi": "Chỉ đâm kim vào cạnh chữ V gần mình nhất — dùng tạo viền bèo, mí mắt hoặc lớp váy xòe.", "steps_vi": ["Xác định 2 cạnh của chữ V trên đỉnh mũi.", "Chỉ đâm kim xuyên qua cạnh phía trước (gần bạn nhất).", "Quấn sợi và hoàn thành mũi móc theo hướng dẫn."], "tips_vi": "Thường kết hợp với các hàng BLO trước đó để móc thêm chi tiết phụ (như cánh hoa, viền cổ áo) vào cạnh trước còn dư.", "diagram_type": "flo"}, {"id": "FPdc", "craft": "crochet", "level": "advanced", "level_vi": "Nâng cao", "us": "FPdc", "uk": "FPtr", "vi_short": "Ngoặc trước", "name_vi": "Mũi Kép Ngoặc Trước (Front Post dc)", "name_en": "Front Post Double Crochet", "summary_vi": "Móc vòng qua thân mũi hàng dưới thay vì đỉnh mũi, tạo hiệu ứng nổi 3D (gân áo, vặn thừng, đan rổ).", "steps_vi": ["Quấn sợi qua kim 1 vòng.", "Đâm kim từ mặt trước ra sau ở bên phải thân mũi hàng dưới, vòng ra sau thân mũi và chọc ngược ra trước ở bên trái thân mũi (đẩy thân mũi nổi lên trước kim).", "Quấn sợi kéo qua → có 3 vòng trên kim.", "Hoàn thành mũi kép bình thường (kéo qua 2 vòng, rồi kéo qua 2 vòng)."], "tips_vi": "Kết hợp xen kẽ 1 FPdc và 1 BPdc (ngoặc sau) để tạo đường bo gấu áo/cổ tay co giãn như đan len.", "diagram_type": "fpdc"}, {"id": "bobble", "craft": "crochet", "level": "advanced", "level_vi": "Nâng cao", "us": "bo / puff", "uk": "bobble", "vi_short": "Hạt bắp", "name_vi": "Mũi Hạt Bắp / Nổi Cục (Bobble Stitch)", "name_en": "Bobble Stitch", "summary_vi": "Chụm 4–5 mũi kép chưa hoàn thành vào 1 chân rồi rút gọn, tạo chấm tròn nổi 3D (tai, chân thú nhỏ, họa tiết).", "steps_vi": ["Quấn sợi, đâm kim vào chân mũi, kéo sợi và rút qua 2 vòng (giữ 2 vòng trên kim).", "Lặp lại thao tác này thêm 3–4 lần vào CÙNG 1 chân mũi đó cho đến khi trên kim có 5–6 vòng.", "Quấn sợi và kéo 1 lượt qua tất cả các vòng trên kim.", "Móc tiếp 1 mũi đơn thật chặt ở chân kế tiếp để đẩy hạt bắp phồng hẳn ra mặt ngoài."], "tips_vi": "Trên thú bông móc vòng, hạt bắp tự động phồng ra mặt trái nếu không đẩy tay — nhớ dùng ngón tay ấn hạt bắp lồi ra mặt phải.", "diagram_type": "bobble"}, {"id": "CO", "craft": "knitting", "level": "basic", "level_vi": "Cơ bản", "us": "CO", "uk": "CO", "vi_short": "Bắt mũi", "name_vi": "Bắt Mũi Kiểu Đuôi Dài (Long-Tail Cast On)", "name_en": "Cast On", "summary_vi": "Tạo hàng mũi đầu tiên lên que đan với độ đàn hồi tốt, phù hợp cả đan thẳng và đan vòng.", "steps_vi": ["Chừa đoạn đuôi len dài gấp 3-4 lần bề rộng dự kiến và tạo 1 nút trượt lên que đan.", "Tách sợi ngắn qua ngón cái và sợi dài (nối cuộn) qua ngón trỏ theo dáng súng cao su.", "Đưa đầu que đan từ dưới lên qua vòng ngón cái, bắt sợi ở ngón trỏ kéo qua vòng ngón cái.", "Thả ngón cái và kéo nhẹ hai sợi để siết mũi mới vào thân que đan."], "tips_vi": "Nếu bắt mũi cho mũ hoặc vớ, không kéo quá chặt để vành đầu tiên giữ được độ co giãn.", "diagram_type": "co"}, {"id": "K", "craft": "knitting", "level": "basic", "level_vi": "Cơ bản", "us": "K", "uk": "K", "vi_short": "K (Xuống)", "name_vi": "Mũi Xuống / Mũi Phải (Knit Stitch)", "name_en": "Knit Stitch", "summary_vi": "Mũi đan cơ bản nhất tạo bề mặt chữ V mượt ở mặt phải (Stockinette khi đan vòng).", "steps_vi": ["Giữ sợi len nằm PHÍA SAU que đan.", "Đâm que đan phải từ trái sang phải (từ trước ra sau) xuyên qua chân mũi trên que trái.", "Vòng sợi len quanh đầu que phải ngược chiều kim đồng hồ.", "Kéo vòng sợi mới xuyên qua mũi cũ và trượt mũi cũ ra khỏi que trái."], "tips_vi": "Đan liên tục toàn bộ mũi K khi đan vòng sẽ ra mặt trơn chữ V cực đẹp (phù hợp thân thú, cốc, mũ).", "diagram_type": "knit"}, {"id": "P", "craft": "knitting", "level": "basic", "level_vi": "Cơ bản", "us": "P", "uk": "P", "vi_short": "P (Lên)", "name_vi": "Mũi Lên / Mũi Trái (Purl Stitch)", "name_en": "Purl Stitch", "summary_vi": "Tạo gợn sóng ngang; kết hợp xen kẽ với K để làm bo gấu (1x1 rib) hoặc hàng lộn mặt khi đan phẳng.", "steps_vi": ["Đưa sợi len ra PHÍA TRƯỚC que đan.", "Đâm que phải từ phải sang trái xuyên qua chân mũi trên que trái.", "Quấn sợi len quanh que phải và đẩy vòng sợi mới ra phía sau qua mũi cũ.", "Trượt mũi cũ ra khỏi que trái."], "tips_vi": "Khi đan phẳng (2 que), đan 1 hàng K rồi 1 hàng P sẽ tạo bề mặt trơn Stockinette.", "diagram_type": "purl"}, {"id": "kfb", "craft": "knitting", "level": "intermediate", "level_vi": "Trung cấp", "us": "kfb", "uk": "kfb", "vi_short": "Tăng kfb", "name_vi": "Tăng Mũi Trước-Sau (Knit Front & Back)", "name_en": "Knit Front and Back", "summary_vi": "Đan 2 lần vào 1 mũi (cạnh trước rồi cạnh sau) để tăng từ 1 mũi thành 2 mũi.", "steps_vi": ["Đâm que phải đan 1 mũi K vào cạnh trước như bình thường nhưng CHƯA trượt mũi cũ ra.", "Xoay mũi que phải vòng ra phía sau để đâm vào cạnh sau của CÙNG mũi cũ đó.", "Quấn sợi đan thêm 1 mũi K nữa rồi mới trượt mũi cũ khỏi que trái."], "tips_vi": "Kfb để lại một vạch ngang nhỏ rất dễ đếm, cực tiện khi làm thú bông đan bằng len.", "diagram_type": "kfb"}, {"id": "k2tog", "craft": "knitting", "level": "intermediate", "level_vi": "Trung cấp", "us": "k2tog", "uk": "k2tog", "vi_short": "Giảm k2tog", "name_vi": "Giảm 2 Mũi Chụm Đầu (Knit 2 Together)", "name_en": "Knit Two Together", "summary_vi": "Đâm kim xuyên 2 mũi cùng lúc để chụm thành 1 mũi, nghiêng nhẹ sang phải.", "steps_vi": ["Đâm que phải từ trái sang phải xuyên qua CẢ HAI mũi đầu tiên trên que trái cùng lúc.", "Quấn sợi và đan 1 mũi K bình thường.", "Trượt cả 2 mũi cũ ra khỏi que trái → giảm được 1 mũi."], "tips_vi": "Dùng ở đỉnh mũ hoặc phần thu nhỏ đầu/đáy của thú bông đan len.", "diagram_type": "k2tog"}, {"id": "BO", "craft": "knitting", "level": "basic", "level_vi": "Cơ bản", "us": "BO", "uk": "CO (Cast Off)", "vi_short": "Chiết mũi", "name_vi": "Chiết Mũi Kết Thúc (Bind Off)", "name_en": "Bind Off", "summary_vi": "Khóa hàng mũi cuối cùng để sản phẩm không bị tuột sợi.", "steps_vi": ["Đan 2 mũi K đầu tiên lên que phải.", "Dùng đầu que trái nhấc mũi thứ nhất (bên phải) vắt trùm qua mũi thứ hai và thả khỏi que.", "Đan thêm 1 mũi K rồi tiếp tục vắt mũi sau trùm lên mũi trước cho đến mũi cuối cùng.", "Cắt len và kéo đuôi sợi xuyên qua vòng cuối để khóa chặt."], "tips_vi": "Nếu mép chiết hay bị căng, hãy dùng que đan lớn hơn 1 cỡ chỉ riêng cho bước chiết mũi.", "diagram_type": "bo"}, {"id": "C4F", "craft": "knitting", "level": "advanced", "level_vi": "Nâng cao", "us": "C4F", "uk": "C4F", "vi_short": "Vặn thừng", "name_vi": "Đan Vặn Thừng 4 Mũi (Cable 4 Front)", "name_en": "4-Stitch Front Cable", "summary_vi": "Đổi chỗ 2 nhóm mũi bằng kim phụ (cable needle) tạo hoa văn thừng bện nổi 3D.", "steps_vi": ["Trượt 2 mũi đầu sang kim phụ và giữ kim phụ ở PHÍA TRƯỚC sản phẩm.", "Đan K 2 mũi tiếp theo trên que chính.", "Đan K 2 mũi từ kim phụ trở lại que chính.", "Đan thẳng 4–6 hàng giữa mỗi lần xoắn để tạo độ uốn mềm."], "tips_vi": "Có thể dùng tăm hoặc kim băng đánh dấu thay kim vặn thừng chuyên dụng khi cần gấp.", "diagram_type": "cable"}], "yarn_colors": [["Trắng kem", [245, 240, 230]], ["Be sữa", [232, 213, 183]], ["Vàng chanh", [244, 211, 94]], ["Vàng bơ", [238, 198, 114]], ["Cam san hô", [231, 111, 81]], ["Đỏ gạch", [196, 69, 54]], ["Hồng phấn", [242, 166, 179]], ["Hồng đất", [201, 115, 130]], ["Tím oải hương", [166, 145, 196]], ["Xanh bơ", [138, 177, 125]], ["Xanh lá mạ", [167, 201, 87]], ["Xanh rêu", [79, 119, 45]], ["Xanh ngọc", [102, 187, 178]], ["Xanh dương pastel", [132, 178, 214]], ["Xanh navy", [43, 65, 98]], ["Nâu nhạt", [188, 138, 95]], ["Nâu socola", [111, 78, 55]], ["Xám khói", [152, 156, 163]], ["Đen than", [42, 44, 48]]]};
+(function () {
+// === svg_diagrams.js ===
+/**
+ * Crisp SVG diagram generators for presets, 3D part blueprints, and stitch tutorials.
+ */
+
+function renderPresetIcon(presetId) {
+  switch (presetId) {
+    case "avocado":
+      return `<svg viewBox="0 0 48 48" width="38" height="38">
+        <path d="M24 5C17 5 12 16 12 27c0 9 5.5 16 12 16s12-7 12-16C36 16 31 5 24 5z" fill="#4F772D"/>
+        <path d="M24 9c-5 0-9 9-9 18 0 7 4 12 9 12s9-5 9-12c0-9-4-18-9-18z" fill="#A7C957"/>
+        <circle cx="24" cy="29" r="6" fill="#6F4E37"/>
+      </svg>`;
+    case "bear_mug":
+      return `<svg viewBox="0 0 48 48" width="38" height="38">
+        <circle cx="15" cy="14" r="5" fill="#BC8A5F"/>
+        <circle cx="31" cy="14" r="5" fill="#BC8A5F"/>
+        <path d="M33 21h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#BC8A5F" stroke-width="4" stroke-linecap="round"/>
+        <rect x="11" y="15" width="24" height="25" rx="6" fill="#E8D5B7" stroke="#D5BC96" stroke-width="1.5"/>
+        <ellipse cx="23" cy="29" rx="5.5" ry="4" fill="#F5F0E6"/>
+        <circle cx="23" cy="28" r="1.5" fill="#6F4E37"/>
+      </svg>`;
+    case "cactus_pot":
+      return `<svg viewBox="0 0 48 48" width="38" height="38">
+        <rect x="20" y="9" width="8" height="19" rx="4" fill="#8AB17D"/>
+        <path d="M20 18h-4a3 3 0 0 1-3-3v-2" fill="none" stroke="#8AB17D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M28 20h4a3 3 0 0 0 3-3v-2" fill="none" stroke="#8AB17D" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="13,27 35,27 31,42 17,42" fill="#E76F51"/>
+        <rect x="11" y="25" width="26" height="4" rx="2" fill="#D55D40"/>
+      </svg>`;
+    case "beanie_hat":
+      return `<svg viewBox="0 0 48 48" width="38" height="38">
+        <circle cx="24" cy="10" r="5" fill="#F5F0E6" stroke="#D8CEBE" stroke-width="1.5"/>
+        <path d="M10 34c0-11 6-20 14-20s14 9 14 20H10z" fill="#84B2D6"/>
+        <rect x="8" y="32" width="32" height="7" rx="3.5" fill="#6598C2"/>
+      </svg>`;
+    default:
+      return `<svg viewBox="0 0 48 48" width="38" height="38"><circle cx="24" cy="24" r="16" fill="#C85A32"/></svg>`;
+  }
+}
+
+function renderBlueprintSVG(parts) {
+  if (!parts || parts.length === 0) {
+    return `<span style="color:#6c6157;font-size:0.82rem;">Chưa có khối hình học nào</span>`;
+  }
+  const slotW = 86;
+  const totalW = Math.max(260, parts.length * slotW + 20);
+  const items = parts
+    .map((part, idx) => {
+      const cx = 50 + idx * slotW;
+      const cy = 54;
+      const w = Math.max(22, Math.min(62, Number(part.width_cm || 8) * 3.8));
+      const h = Math.max(18, Math.min(68, Number(part.height_cm || 8) * 3.8));
+      const fill = part.color_hex || "#C85A32";
+      const shape = part.shape || "sphere";
+      let geom = "";
+
+      if (shape === "sphere") {
+        const r = Math.min(w, h) / 2;
+        geom = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>
+                <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.35}" fill="none" stroke="#2A241F" stroke-dasharray="3 2" stroke-opacity="0.45"/>`;
+      } else if (shape === "ellipsoid") {
+        geom = `<ellipse cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${h / 2}" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>
+                <ellipse cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${h * 0.18}" fill="none" stroke="#2A241F" stroke-dasharray="3 2" stroke-opacity="0.45"/>`;
+      } else if (shape === "cylinder") {
+        geom = `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="4" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>
+                <ellipse cx="${cx}" cy="${cy - h / 2}" rx="${w / 2}" ry="6" fill="#fff" fill-opacity="0.45" stroke="#2A241F" stroke-width="1.1"/>`;
+      } else if (shape === "frustum") {
+        const tw = Math.min(66, Math.max(w, Number(part.top_width_cm || w / 3.8) * 3.8));
+        geom = `<polygon points="${cx - tw / 2},${cy - h / 2} ${cx + tw / 2},${cy - h / 2} ${cx + w / 2},${cy + h / 2} ${cx - w / 2},${cy + h / 2}" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>`;
+      } else if (shape === "cone" || shape === "ear_triangle") {
+        geom = `<polygon points="${cx},${cy - h / 2} ${cx + w / 2},${cy + h / 2} ${cx - w / 2},${cy + h / 2}" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>`;
+      } else if (shape === "dome") {
+        geom = `<path d="M${cx - w / 2},${cy + h / 3} A${w / 2},${h * 0.75} 0 0 1 ${cx + w / 2},${cy + h / 3} Z" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>`;
+      } else if (shape === "flat_disc") {
+        geom = `<ellipse cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${Math.max(10, w * 0.28)}" fill="${fill}" fill-opacity="0.9" stroke="#2A241F" stroke-width="1.3"/>`;
+      } else if (shape === "tube_handle") {
+        geom = `<path d="M${cx - 8},${cy - h / 2} C${cx + 18},${cy - h / 2} ${cx + 18},${cy + h / 2} ${cx - 8},${cy + h / 2}" fill="none" stroke="${fill}" stroke-width="9" stroke-linecap="round"/>
+                <path d="M${cx - 8},${cy - h / 2} C${cx + 18},${cy - h / 2} ${cx + 18},${cy + h / 2} ${cx - 8},${cy + h / 2}" fill="none" stroke="#2A241F" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+      } else {
+        geom = `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="3" fill="${fill}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.3"/>`;
+      }
+
+      const qty = part.quantity > 1 ? ` ×${part.quantity}` : "";
+      const shortName = (part.name || "Khối").slice(0, 11);
+      return `<g>
+        ${geom}
+        <text x="${cx}" y="103" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2A241F">${shortName}${qty}</text>
+        <text x="${cx}" y="114" text-anchor="middle" font-size="8.5" fill="#6C6157">${part.width_cm}×${part.height_cm}cm</text>
+      </g>`;
+    })
+    .join("");
+
+  return `<svg viewBox="0 0 ${totalW} 122" width="100%" height="118">${items}</svg>`;
+}
+
+function renderStitchDiagram(diagramType) {
+  const baseBox = (inner, label = "") => `
+    <svg viewBox="0 0 240 120" width="230" height="115">
+      <rect x="2" y="2" width="236" height="116" rx="10" fill="#FBF8F3" stroke="#E6DCCF"/>
+      ${inner}
+      ${label ? `<text x="120" y="108" text-anchor="middle" font-size="9" fill="#6C6157" font-weight="600">${label}</text>` : ""}
+    </svg>
+  `;
+
+  switch (diagramType) {
+    case "mr":
+      return baseBox(`
+        <circle cx="95" cy="54" r="28" fill="none" stroke="#C85A32" stroke-width="4" stroke-dasharray="155 18"/>
+        <circle cx="95" cy="54" r="21" fill="none" stroke="#E08B67" stroke-width="3"/>
+        <path d="M123 54 h42 l-8 -6 m8 6 l-8 6" fill="none" stroke="#4F772D" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="195" cy="54" r="14" fill="none" stroke="#C85A32" stroke-width="4.5"/>
+        <circle cx="195" cy="54" r="3" fill="#4F772D"/>
+      `, "Quấn vòng đôi → móc 6 mũi → kéo khít tâm");
+    case "ch":
+      return baseBox(`
+        <ellipse cx="48" cy="54" rx="16" ry="9" fill="none" stroke="#C85A32" stroke-width="3.5"/>
+        <ellipse cx="78" cy="54" rx="16" ry="9" fill="none" stroke="#D9724B" stroke-width="3.5"/>
+        <ellipse cx="108" cy="54" rx="16" ry="9" fill="none" stroke="#C85A32" stroke-width="3.5"/>
+        <ellipse cx="138" cy="54" rx="16" ry="9" fill="none" stroke="#D9724B" stroke-width="3.5"/>
+        <path d="M155 54 L204 34" stroke="#5A4E44" stroke-width="4" stroke-linecap="round"/>
+        <path d="M156 54 c-5 -8 6 -12 9 -3" fill="none" stroke="#5A4E44" stroke-width="3" stroke-linecap="round"/>
+      `, "Kéo sợi qua vòng trên kim tạo mắt xích");
+    case "sc":
+      return baseBox(`
+        <path d="M55 78 L185 78" stroke="#D5BC96" stroke-width="5" stroke-linecap="round"/>
+        <path d="M105 74 L120 34 L135 74" fill="none" stroke="#C85A32" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M112 50 L128 50" stroke="#4F772D" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="120" cy="30" r="6" fill="none" stroke="#2A241F" stroke-width="2"/>
+      `, "Đâm kim → kéo sợi (2 vòng) → rút qua 2 vòng");
+    case "inc":
+      return baseBox(`
+        <circle cx="120" cy="78" r="7" fill="#4F772D"/>
+        <path d="M120 75 L90 32 M120 75 L150 32" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="90" cy="28" r="6" fill="#FBEAE2" stroke="#C85A32" stroke-width="2"/>
+        <circle cx="150" cy="28" r="6" fill="#FBEAE2" stroke="#C85A32" stroke-width="2"/>
+      `, "2 mũi móc chung vào 1 chân mũi (chữ V)");
+    case "dec":
+      return baseBox(`
+        <circle cx="88" cy="78" r="6" fill="#4F772D"/>
+        <circle cx="152" cy="78" r="6" fill="#4F772D"/>
+        <path d="M88 74 L120 32 L152 74" fill="none" stroke="#C85A32" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="120" cy="28" r="6" fill="#FBEAE2" stroke="#C85A32" stroke-width="2"/>
+      `, "Bắt 2 cạnh trước (FLO) → chụm thành 1 đỉnh");
+    case "blo":
+      return baseBox(`
+        <path d="M60 66 Q120 82 180 66" fill="none" stroke="#BC8A5F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 48 Q120 34 180 48" fill="none" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M120 22 L120 43" stroke="#4F772D" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="114,40 126,40 120,49" fill="#4F772D"/>
+      `, "Chỉ đâm vào cạnh sau (BLO), chừa cạnh trước làm gân");
+    case "flo":
+      return baseBox(`
+        <path d="M60 48 Q120 34 180 48" fill="none" stroke="#BC8A5F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 66 Q120 82 180 66" fill="none" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M120 90 L120 71" stroke="#4F772D" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="114,74 126,74 120,65" fill="#4F772D"/>
+      `, "Chỉ đâm vào cạnh trước gần tay bạn nhất (FLO)");
+    case "hdc":
+    case "dc":
+    case "fpdc":
+    case "bobble":
+      return baseBox(`
+        <path d="M60 80 L180 80" stroke="#D5BC96" stroke-width="4"/>
+        <path d="M100 78 L100 28 M120 78 L120 28 M140 78 L140 28" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M90 52 L150 44" stroke="#4F772D" stroke-width="3" stroke-dasharray="4 3"/>
+      `, "Quấn sợi tạo thân mũi cao / nổi 3D");
+    case "co":
+    case "knit":
+    case "purl":
+    case "kfb":
+    case "k2tog":
+    case "bo":
+    case "cable":
+      return baseBox(`
+        <line x1="45" y1="68" x2="195" y2="48" stroke="#7A6855" stroke-width="5" stroke-linecap="round"/>
+        <line x1="55" y1="36" x2="185" y2="76" stroke="#A68B6B" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M92 58 c0 -18 20 -18 20 0 M116 54 c0 -18 20 -18 20 0 M140 50 c0 -18 20 -18 20 0" fill="none" stroke="#C85A32" stroke-width="3.5"/>
+      `, "Đan vòng/đan phẳng trên 2 đầu que đan");
+    default:
+      return baseBox(`
+        <circle cx="120" cy="54" r="24" fill="none" stroke="#C85A32" stroke-width="4"/>
+      `, "Sơ đồ kỹ thuật mũi len");
+  }
+}
+
+// === stitch_animator.js ===
+/**
+ * Interactive 60fps Canvas "Video Mô Phỏng" player for Crochet & Knitting stitches.
+ * Renders animated hook/needles, yarn loops, directional motion arrows,
+ * and synchronized step-by-step storyboard frames.
+ */
+
+function lerp(a, b, t) {
+  return a + (b - a) * Math.max(0, Math.min(1, t));
+}
+
+function easeInOut(t) {
+  const c = Math.max(0, Math.min(1, t));
+  return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color = "#4F772D") {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9 * Math.cos(angle - Math.PI / 6), y2 - 9 * Math.sin(angle - Math.PI / 6));
+  ctx.lineTo(x2 - 9 * Math.cos(angle + Math.PI / 6), y2 - 9 * Math.sin(angle + Math.PI / 6));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCrochetHook(ctx, tipX, tipY, angleRad = -0.38, length = 155) {
+  ctx.save();
+  ctx.translate(tipX, tipY);
+  ctx.rotate(angleRad);
+
+  // Shaft
+  const grad = ctx.createLinearGradient(0, -5, 0, 5);
+  grad.addColorStop(0, "#E0B973");
+  grad.addColorStop(0.5, "#F6D99C");
+  grad.addColorStop(1, "#B8883C");
+
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = "#6F4E37";
+  ctx.lineWidth = 1.4;
+
+  // Ergonomic handle on right side
+  ctx.beginPath();
+  ctx.roundRect(78, -6.5, length - 78, 13, 6);
+  ctx.fillStyle = "#C85A32";
+  ctx.fill();
+  ctx.stroke();
+
+  // Metal/Gold shaft + hook throat
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(0, -2.5);
+  ctx.lineTo(80, -3.5);
+  ctx.lineTo(80, 3.5);
+  ctx.lineTo(14, 3.5);
+  ctx.quadraticCurveTo(6, 3.5, 4, 8);
+  ctx.quadraticCurveTo(-4, 7, -4, 0);
+  ctx.quadraticCurveTo(-4, -6, 3, -6);
+  ctx.quadraticCurveTo(8, -6, 9, -2.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawKnittingNeedle(ctx, tipX, tipY, angleRad, length = 155, handleColor = "#8C6D46") {
+  ctx.save();
+  ctx.translate(tipX, tipY);
+  ctx.rotate(angleRad);
+
+  const grad = ctx.createLinearGradient(0, -4, 0, 4);
+  grad.addColorStop(0, "#D8C4A8");
+  grad.addColorStop(0.5, "#EFE4D4");
+  grad.addColorStop(1, "#A89070");
+
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = "#5C4938";
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(16, -4);
+  ctx.lineTo(length, -4);
+  ctx.lineTo(length, 4);
+  ctx.lineTo(16, 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // End cap
+  ctx.beginPath();
+  ctx.arc(length, 0, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = handleColor;
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawStitchRowBase(ctx, W, H, yarnColor, highlightIdx = 2, mode = "both") {
+  const baseY = H * 0.72;
+  const xs = [W * 0.22, W * 0.36, W * 0.50, W * 0.64, W * 0.78];
+
+  // Fabric body underneath
+  ctx.save();
+  ctx.fillStyle = "#F4ECE0";
+  ctx.strokeStyle = "#DFD2C1";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(W * 0.12, baseY + 8, W * 0.76, H * 0.2, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // Draw V loops along the top edge
+  xs.forEach((x, idx) => {
+    const isTarget = idx === highlightIdx || (mode === "two" && idx === highlightIdx + 1);
+    ctx.lineWidth = isTarget ? 5.5 : 4;
+    // Back loop
+    ctx.strokeStyle = isTarget && mode === "blo" ? "#4F772D" : "#B8A590";
+    ctx.beginPath();
+    ctx.ellipse(x, baseY - 3, 18, 7, 0, Math.PI, Math.PI * 2);
+    ctx.stroke();
+
+    // Front loop
+    ctx.strokeStyle = isTarget && (mode === "flo" || mode === "two") ? "#C85A32" : yarnColor;
+    ctx.beginPath();
+    ctx.ellipse(x, baseY + 2, 18, 7, 0, 0, Math.PI);
+    ctx.stroke();
+
+    // V post below
+    ctx.strokeStyle = "#9C8975";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x - 10, baseY + 8);
+    ctx.lineTo(x, baseY + 26);
+    ctx.lineTo(x + 10, baseY + 8);
+    ctx.stroke();
+  });
+  ctx.restore();
+  return { baseY, xs };
+}
+
+function renderCrochetFrame(ctx, W, H, diagramType, progress, yarnColor) {
+  const stepCount = 4;
+  const localP = (progress * stepCount) % 1;
+  const phase = Math.min(stepCount - 1, Math.floor(progress * stepCount));
+  const e = easeInOut(localP);
+
+  if (diagramType === "mr") {
+    const cx = W * 0.38;
+    const cy = H * 0.52;
+    const r = phase >= 3 ? lerp(44, 14, e) : 44;
+
+    // Magic ring double loop
+    ctx.save();
+    ctx.strokeStyle = yarnColor;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#E79D7E";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 6, 0.2, Math.PI * 1.85);
+    ctx.stroke();
+
+    // Tail thread
+    const tailPull = phase === 3 ? lerp(0, 48, e) : 0;
+    ctx.strokeStyle = "#8C6D46";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy + 12);
+    ctx.quadraticCurveTo(cx - r - 28, cy + 36, cx - r - 48 - tailPull, cy + 44);
+    ctx.stroke();
+
+    if (phase === 3) {
+      drawArrow(ctx, cx - r - 18, cy + 40, cx - r - 68, cy + 46, "#4F772D");
+    }
+
+    // Stitches on ring
+    const stCount = phase >= 2 ? 6 : phase === 1 ? Math.ceil(e * 3) : 0;
+    for (let i = 0; i < stCount; i++) {
+      const ang = -Math.PI * 0.3 + i * 0.52;
+      ctx.fillStyle = "#4F772D";
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Animated hook
+    let hx = cx + 68;
+    let hy = cy - 26;
+    if (phase === 0) {
+      hx = lerp(cx + 85, cx + 18, e);
+      hy = lerp(cy - 30, cy + 5, e);
+      drawArrow(ctx, cx + 60, cy - 20, cx + 18, cy + 2, "#4F772D");
+    } else if (phase === 1) {
+      hx = lerp(cx + 18, cx + 52, e);
+      hy = lerp(cy + 5, cy - 24, e);
+    } else if (phase === 2) {
+      hx = cx + 48 + Math.sin(e * Math.PI * 3) * 8;
+      hy = cy - 20;
+    } else {
+      hx = cx + 72;
+      hy = cy - 28;
+    }
+    drawCrochetHook(ctx, hx, hy, -0.35);
+    ctx.restore();
+    return;
+  }
+
+  if (diagramType === "ch") {
+    const startX = W * 0.16;
+    const cy = H * 0.54;
+    const nLinks = phase === 3 ? 4 : 3;
+    ctx.save();
+    for (let i = 0; i < nLinks; i++) {
+      ctx.strokeStyle = i % 2 === 0 ? yarnColor : "#DF8B68";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(startX + i * 38, cy, 20, 10, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    const activeX = startX + nLinks * 38;
+    // Working loop on hook
+    ctx.strokeStyle = yarnColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(activeX - 4, cy, 16, 12, -0.2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Yarn over strand
+    const yoX = phase === 1 ? lerp(activeX + 35, activeX + 6, e) : activeX + 6;
+    const yoY = phase === 1 ? lerp(cy - 44, cy - 6, e) : phase >= 2 ? cy : cy - 42;
+    ctx.strokeStyle = "#4F772D";
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(activeX + 30, cy - 55);
+    ctx.quadraticCurveTo(yoX, yoY, activeX - 10, cy + 28);
+    ctx.stroke();
+
+    const hx = phase === 2 ? lerp(activeX + 4, activeX - 24, e) : activeX + 4;
+    if (phase === 1) drawArrow(ctx, activeX + 32, cy - 42, activeX + 6, cy - 8, "#4F772D");
+    if (phase === 2) drawArrow(ctx, activeX + 8, cy - 18, activeX - 24, cy - 18, "#C85A32");
+    drawCrochetHook(ctx, hx, cy - 6, -0.32);
+    ctx.restore();
+    return;
+  }
+
+  // Standard stitch family on base row: sc, hdc, dc, slst, inc, dec, blo, flo, fpdc, bobble
+  const mode = diagramType === "blo" ? "blo" : diagramType === "flo" ? "flo" : diagramType === "dec" ? "two" : "both";
+  const { baseY, xs } = drawStitchRowBase(ctx, W, H, yarnColor, 2, mode);
+  const targetX = xs[2];
+  const targetY = diagramType === "blo" ? baseY - 6 : baseY + 2;
+
+  ctx.save();
+  // Active loop on hook
+  let hx = targetX + 38;
+  let hy = baseY - 46;
+
+  if (phase === 0) {
+    // Insert hook into stitch
+    hx = lerp(targetX + 44, targetX - 4, e);
+    hy = lerp(baseY - 44, targetY, e);
+    drawArrow(ctx, targetX + 36, baseY - 36, targetX + 2, targetY - 2, "#4F772D");
+  } else if (phase === 1) {
+    // Yarn over & pull up loop
+    hx = lerp(targetX - 4, targetX + 18, e);
+    hy = lerp(targetY, baseY - 34, e);
+    // Draw pulled loop
+    ctx.strokeStyle = yarnColor;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(targetX, targetY);
+    ctx.quadraticCurveTo(targetX + 6, (targetY + hy) / 2, hx + 6, hy);
+    ctx.stroke();
+    drawArrow(ctx, targetX - 18, baseY - 36, targetX + 10, baseY - 28, "#4F772D");
+  } else if (phase === 2) {
+    // Yarn over & pull through 2 loops
+    hx = lerp(targetX + 18, targetX + 46, e);
+    hy = baseY - 40;
+    // Two loops collapsing
+    const spread = lerp(16, 4, e);
+    ctx.strokeStyle = yarnColor;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.ellipse(hx + 10, hy + 2, 7, 13, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(hx + 10 + spread, hy + 3, 7, 13, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+    drawArrow(ctx, targetX + 16, baseY - 58, targetX + 48, baseY - 58, "#C85A32");
+  } else {
+    // Completed stitch highlight (2Vs for inc, 1 merged A for dec)
+    hx = targetX + 52;
+    hy = baseY - 44;
+    ctx.strokeStyle = "#4F772D";
+    ctx.lineWidth = 4.5;
+    if (diagramType === "inc") {
+      ctx.beginPath();
+      ctx.moveTo(targetX - 2, targetY);
+      ctx.lineTo(targetX - 16, baseY - 32);
+      ctx.moveTo(targetX + 2, targetY);
+      ctx.lineTo(targetX + 16, baseY - 32);
+      ctx.stroke();
+    } else if (diagramType === "dec") {
+      ctx.beginPath();
+      ctx.moveTo(xs[2], targetY);
+      ctx.lineTo((xs[2] + xs[3]) / 2, baseY - 34);
+      ctx.lineTo(xs[3], targetY);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(targetX - 8, targetY);
+      ctx.lineTo(targetX, baseY - 34);
+      ctx.lineTo(targetX + 8, targetY);
+      ctx.stroke();
+    }
+  }
+
+  // Extra yarn-over coil badge for hdc/dc/fpdc/bobble
+  if (["hdc", "dc", "fpdc", "bobble"].includes(diagramType)) {
+    ctx.fillStyle = "#FDF3E1";
+    ctx.strokeStyle = "#D48C2A";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(14, 14, 118, 26, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#8A530A";
+    ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText(diagramType === "bobble" ? "Chụm 4-5 mũi kép" : "Quấn sợi (YO) trước", 22, 31);
+  }
+
+  drawCrochetHook(ctx, hx, hy, -0.36);
+  ctx.restore();
+}
+
+function renderKnittingFrame(ctx, W, H, diagramType, progress, yarnColor) {
+  const stepCount = 4;
+  const localP = (progress * stepCount) % 1;
+  const phase = Math.min(stepCount - 1, Math.floor(progress * stepCount));
+  const e = easeInOut(localP);
+
+  const leftTipX = W * 0.46;
+  const leftTipY = H * 0.56;
+  const midY = H * 0.62;
+
+  ctx.save();
+  // Fabric stitches below left needle
+  ctx.fillStyle = "#F4ECE0";
+  ctx.strokeStyle = "#DFD2C1";
+  ctx.beginPath();
+  ctx.roundRect(W * 0.14, H * 0.66, W * 0.36, H * 0.22, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  // Loops on left needle
+  for (let i = 0; i < 4; i++) {
+    const lx = leftTipX - 18 - i * 24;
+    const ly = leftTipY + 6 + i * 5;
+    ctx.strokeStyle = i === 0 ? "#C85A32" : yarnColor;
+    ctx.lineWidth = i === 0 ? 5 : 4;
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 7, 13, -0.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Left needle stationary
+  drawKnittingNeedle(ctx, leftTipX, leftTipY, 2.92, 150, "#6F4E37");
+
+  // Right needle animated by phase
+  let rx = W * 0.56;
+  let ry = midY;
+  let rAng = 0.25;
+  if (phase === 0) {
+    rx = lerp(W * 0.62, leftTipX - 24, e);
+    ry = lerp(H * 0.64, leftTipY + 2, e);
+    drawArrow(ctx, W * 0.6, H * 0.52, leftTipX - 10, leftTipY - 4, "#4F772D");
+  } else if (phase === 1) {
+    rx = leftTipX - 22;
+    ry = leftTipY + 2;
+    // Yarn wrap around right needle
+    const wrapProg = e;
+    ctx.strokeStyle = "#4F772D";
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.arc(rx + 12, ry - 4, 15, 0, Math.PI * 2 * wrapProg);
+    ctx.stroke();
+    drawArrow(ctx, rx + 26, ry - 32, rx + 8, ry - 18, "#4F772D");
+  } else if (phase === 2) {
+    rx = lerp(leftTipX - 22, W * 0.56, e);
+    ry = lerp(leftTipY + 2, H * 0.52, e);
+    ctx.strokeStyle = yarnColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(rx + 16, ry + 4, 7, 13, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+    drawArrow(ctx, leftTipX, leftTipY - 12, W * 0.58, H * 0.45, "#C85A32");
+  } else {
+    rx = W * 0.58;
+    ry = H * 0.55;
+    ctx.strokeStyle = "#4F772D";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(rx + 18, ry + 5, 7, 13, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  drawKnittingNeedle(ctx, rx, ry, rAng, 150, "#C85A32");
+
+  // Badge for special knitting techniques
+  const noteMap = {
+    purl: "Sợi len đặt PHÍA TRƯỚC que",
+    kfb: "Đan cạnh trước + cạnh sau (1 → 2)",
+    k2tog: "Xuyên 2 mũi cùng lúc (2 → 1)",
+    cable: "Dùng kim phụ giữ 2 mũi phía trước",
+    bo: "Vắt mũi sau trùm qua mũi trước",
+    co: "Bắt mũi kiểu đuôi dài",
+  };
+  if (noteMap[diagramType]) {
+    ctx.fillStyle = "#E8F1E1";
+    ctx.strokeStyle = "#B8D3A2";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(14, 14, 225, 26, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#35531C";
+    ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText(noteMap[diagramType], 22, 31);
+  }
+  ctx.restore();
+}
+
+let activePlayerCleanup = null;
+
+/**
+ * Mount an interactive Video-Style Motion Player into `containerEl` for a given stitch.
+ */
+function mountStitchPlayer(containerEl, stitch, yarnColorHex = "#C85A32") {
+  if (activePlayerCleanup) {
+    activePlayerCleanup();
+    activePlayerCleanup = null;
+  }
+
+  const steps = stitch.steps_vi && stitch.steps_vi.length > 0 ? stitch.steps_vi : ["Thực hiện theo sơ đồ."];
+  const nSteps = steps.length;
+
+  containerEl.innerHTML = `
+    <div class="video-player">
+      <div class="video-stage">
+        <canvas class="stitch-anim-canvas"></canvas>
+        <div class="video-phase-pill">Bước <span class="vp-step-num">1</span>/${nSteps}</div>
+      </div>
+      <div class="video-caption"></div>
+      <div class="video-scrubber-wrap">
+        <input type="range" class="video-scrubber" min="0" max="1000" value="0" aria-label="Tiến độ mô phỏng" />
+      </div>
+      <div class="video-controls">
+        <div class="video-btns-left">
+          <button type="button" class="btn btn-sm btn-secondary vp-prev" title="Bước trước">⏮</button>
+          <button type="button" class="btn btn-sm btn-primary vp-play">⏸ Tạm dừng</button>
+          <button type="button" class="btn btn-sm btn-secondary vp-next" title="Bước tiếp">⏭</button>
+        </div>
+        <div class="video-btns-right">
+          <select class="input vp-speed" style="width:auto;padding:4px 8px;font-size:0.78rem;">
+            <option value="0.5">0.5× Chậm</option>
+            <option value="1" selected>1× Chuẩn</option>
+            <option value="1.5">1.5× Nhanh</option>
+          </select>
+        </div>
+      </div>
+      <div class="storyboard-strip">
+        ${steps
+          .map(
+            (text, idx) => `
+            <button type="button" class="storyboard-step ${idx === 0 ? "active" : ""}" data-step="${idx}">
+              <strong>Bước ${idx + 1}</strong>
+              <span>${text.length > 48 ? text.slice(0, 48) + "…" : text}</span>
+            </button>
+          `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+
+  const canvas = containerEl.querySelector(".stitch-anim-canvas");
+  const stepNumEl = containerEl.querySelector(".vp-step-num");
+  const captionEl = containerEl.querySelector(".video-caption");
+  const scrubber = containerEl.querySelector(".video-scrubber");
+  const playBtn = containerEl.querySelector(".vp-play");
+  const speedSel = containerEl.querySelector(".vp-speed");
+  const storyBtns = containerEl.querySelectorAll(".storyboard-step");
+
+  let playing = true;
+  let speed = 1.0;
+  let progress = 0; // 0..1
+  let lastTs = performance.now();
+  let rafId = 0;
+
+  function renderFrame() {
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = Math.min(520, canvas.parentElement.clientWidth || 460);
+    const cssH = 220;
+    if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // Warm paper grid background
+    ctx.fillStyle = "#FBF8F3";
+    ctx.fillRect(0, 0, cssW, cssH);
+    ctx.strokeStyle = "#EFE7DA";
+    ctx.lineWidth = 1;
+    for (let x = 24; x < cssW; x += 24) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, cssH);
+      ctx.stroke();
+    }
+    for (let y = 24; y < cssH; y += 24) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(cssW, y);
+      ctx.stroke();
+    }
+
+    if (stitch.craft === "knitting") {
+      renderKnittingFrame(ctx, cssW, cssH, stitch.diagram_type, progress, yarnColorHex);
+    } else {
+      renderCrochetFrame(ctx, cssW, cssH, stitch.diagram_type, progress, yarnColorHex);
+    }
+
+    const stepIdx = Math.min(nSteps - 1, Math.floor(progress * nSteps));
+    stepNumEl.textContent = String(stepIdx + 1);
+    captionEl.innerHTML = `<strong>Bước ${stepIdx + 1}:</strong> ${steps[stepIdx]}`;
+    scrubber.value = String(Math.round(progress * 1000));
+    storyBtns.forEach((b, idx) => b.classList.toggle("active", idx === stepIdx));
+  }
+
+  function loop(now) {
+    const dt = (now - lastTs) / 1000;
+    lastTs = now;
+    if (playing) {
+      // Full cycle takes ~6.4 seconds at 1x
+      progress = (progress + (dt * speed) / 6.4) % 1;
+    }
+    renderFrame();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  playBtn.addEventListener("click", () => {
+    playing = !playing;
+    playBtn.textContent = playing ? "⏸ Tạm dừng" : "▶ Phát tiếp";
+  });
+
+  speedSel.addEventListener("change", (e) => {
+    speed = parseFloat(e.target.value) || 1;
+  });
+
+  scrubber.addEventListener("input", (e) => {
+    playing = false;
+    playBtn.textContent = "▶ Phát tiếp";
+    progress = Math.min(0.999, Math.max(0, Number(e.target.value) / 1000));
+    renderFrame();
+  });
+
+  containerEl.querySelector(".vp-prev").addEventListener("click", () => {
+    const cur = Math.floor(progress * nSteps);
+    const prev = (cur - 1 + nSteps) % nSteps;
+    progress = (prev + 0.15) / nSteps;
+    renderFrame();
+  });
+
+  containerEl.querySelector(".vp-next").addEventListener("click", () => {
+    const cur = Math.floor(progress * nSteps);
+    const next = (cur + 1) % nSteps;
+    progress = (next + 0.15) / nSteps;
+    renderFrame();
+  });
+
+  storyBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.step);
+      progress = (idx + 0.15) / nSteps;
+      renderFrame();
+    });
+  });
+
+  rafId = requestAnimationFrame(loop);
+
+  activePlayerCleanup = () => {
+    cancelAnimationFrame(rafId);
+  };
+}
+
+function stopActiveStitchPlayer() {
+  if (activePlayerCleanup) {
+    activePlayerCleanup();
+    activePlayerCleanup = null;
+  }
+}
+
+// === visual_pattern.js ===
+/**
+ * Visual Chart Symbol Strip, 3D Layer Cross-Section & Assembly Illustration renderers.
+ * Replaces dense text-only instructions with immediate visual symbols and diagrams.
+ */
+
+const SYMBOL_DEFS = {
+  sc: { glyph: "×", label: "Đơn (sc)", bg: "#FBEAE2", fg: "#C85A32" },
+  inc: { glyph: "V", label: "Tăng (inc)", bg: "#E8F1E1", fg: "#3F6621" },
+  dec: { glyph: "∧", label: "Giảm (dec)", bg: "#FDF3E1", fg: "#9E6211" },
+  ch: { glyph: "○", label: "Bính (ch)", bg: "#EEF3F8", fg: "#335C81" },
+  MR: { glyph: "◎", label: "Vòng tròn MT", bg: "#FBEAE2", fg: "#9C3B1A" },
+  "sl st": { glyph: "●", label: "Trượt (sl)", bg: "#ECE6DD", fg: "#5C5147" },
+  BLO: { glyph: "⌣", label: "Nửa sau", bg: "#E8F1E1", fg: "#4F772D" },
+  K: { glyph: "|", label: "Xuống (K)", bg: "#FBEAE2", fg: "#C85A32" },
+  P: { glyph: "—", label: "Lên (P)", bg: "#EEF3F8", fg: "#335C81" },
+  kfb: { glyph: "Y", label: "Tăng kfb", bg: "#E8F1E1", fg: "#3F6621" },
+  k2tog: { glyph: "⋌", label: "Giảm k2tog", bg: "#FDF3E1", fg: "#9E6211" },
+  CO: { glyph: "╧", label: "Bắt mũi", bg: "#ECE6DD", fg: "#5C5147" },
+  BO: { glyph: "╤", label: "Chiết mũi", bg: "#ECE6DD", fg: "#5C5147" },
+};
+
+/**
+ * Render an intuitive visual symbol strip for one pattern row (clickable per symbol).
+ */
+function renderRowSymbolStrip(row) {
+  const groups = row.visual_groups;
+  if (!groups || groups.length === 0) return "";
+
+  const groupHtml = groups
+    .map((g) => {
+      const bloBadge = g.blo
+        ? `<span class="sym-pill" style="background:${SYMBOL_DEFS.BLO.bg};color:${SYMBOL_DEFS.BLO.fg}" data-stitch="BLO" title="Chỉ móc nửa chân sau (BLO)">⌣ BLO</span>`
+        : "";
+
+      const seqHtml = (g.seq || [])
+        .map((item) => {
+          const def = SYMBOL_DEFS[item.op] || { glyph: item.op, label: item.op, bg: "#F5EFE6", fg: "#2A241F" };
+          // Expand up to 5 individual visual icons for immediate visual intuition; collapse larger counts as `×N`
+          if (item.count <= 5) {
+            return Array.from({ length: item.count })
+              .map(
+                () =>
+                  `<button type="button" class="sym-icon" style="background:${def.bg};color:${def.fg}" data-stitch="${item.op}" title="${def.label} — Bấm để xem video hướng dẫn">${def.glyph}</button>`
+              )
+              .join("");
+          }
+          return `<button type="button" class="sym-pill" style="background:${def.bg};color:${def.fg}" data-stitch="${item.op}" title="${def.label} — Bấm để xem video hướng dẫn">${def.glyph} ×${item.count}</button>`;
+        })
+        .join("");
+
+      const repeatBadge = g.repeat > 1 ? `<span class="sym-repeat">× ${g.repeat} lần</span>` : "";
+      return `<div class="sym-group">${bloBadge}<div class="sym-seq">${seqHtml}</div>${repeatBadge}</div>`;
+    })
+    .join("");
+
+  return `<div class="symbol-strip">${groupHtml}</div>`;
+}
+
+/**
+ * Render a stacked 3D ring cross-section SVG for the active part showing which row you are on.
+ */
+function renderPartLayerSVG(part, activeRowLabel, doneRowsMap, projectTitle) {
+  const rows = (part.rows || []).filter((r) => r.label !== "Hoàn tất");
+  if (rows.length === 0) return "";
+
+  const maxSts = Math.max(...rows.map((r) => r.stitch_count || 6), 6);
+  const w = 220;
+  const h = Math.max(150, Math.min(260, rows.length * 11 + 36));
+  const topPad = 18;
+  const rowStep = (h - 32) / Math.max(1, rows.length);
+  const baseColor = part.color_hex || "#C85A32";
+
+  const rings = rows
+    .map((r, idx) => {
+      const y = h - 18 - idx * rowStep;
+      const rx = Math.max(14, ((r.stitch_count || 6) / maxSts) * 82);
+      const ry = Math.max(4, rx * 0.24);
+      const rKey = `${projectTitle}::${part.id}::${r.label}`;
+      const isDone = Boolean(doneRowsMap[rKey]);
+      const isActive = r.label === activeRowLabel;
+
+      const stroke = isActive ? "#C85A32" : isDone ? "#4F772D" : "#2A241F";
+      const fill = isActive ? "#FBEAE2" : isDone ? "#E8F1E1" : baseColor;
+      const fillOpacity = isActive || isDone ? 0.92 : 0.42;
+      const strokeW = isActive ? 2.4 : 1.1;
+
+      const pointer = isActive
+        ? `<polygon points="${w / 2 + rx + 12},${y} ${w / 2 + rx + 20},${y - 4} ${w / 2 + rx + 20},${y + 4}" fill="#C85A32"/>`
+        : "";
+
+      return `<g>
+        <ellipse cx="${w / 2}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}"/>
+        ${pointer}
+      </g>`;
+    })
+    .join("");
+
+  return `
+    <div class="part-visual-map">
+      <div class="part-visual-caption">
+        <strong>Sơ đồ tầng mũi (${rows.length} hàng)</strong>
+        <small>Vòng cam = đang làm · Vòng xanh = đã xong</small>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${rings}</svg>
+    </div>
+  `;
+}
+
+/**
+ * Render an illustrated step-by-step assembly diagram showing how parts fit onto the main body.
+ */
+function renderAssemblyVisualSVG(parts) {
+  if (!parts || parts.length === 0) return "";
+  const w = 520;
+  const h = 190;
+
+  // Position main body at center, attachable parts radially around it with dashed sewing arrows
+  const main = parts[0];
+  const others = parts.slice(1);
+
+  const mainCx = others.length > 0 ? 150 : w / 2;
+  const mainCy = h / 2 + 4;
+  const mainRx = Math.max(30, Math.min(52, (main.dimensions_cm?.width || 8) * 4.2));
+  const mainRy = Math.max(30, Math.min(62, (main.dimensions_cm?.height || 9) * 4.5));
+
+  const mainShape =
+    main.shape === "cylinder" || main.shape === "frustum"
+      ? `<rect x="${mainCx - mainRx}" y="${mainCy - mainRy}" width="${mainRx * 2}" height="${mainRy * 2}" rx="8" fill="${main.color_hex}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.8"/>`
+      : `<ellipse cx="${mainCx}" cy="${mainCy}" rx="${mainRx}" ry="${mainRy}" fill="${main.color_hex}" fill-opacity="0.88" stroke="#2A241F" stroke-width="1.8"/>`;
+
+  const attachments = others
+    .map((p, idx) => {
+      const px = 335 + (idx % 2) * 115;
+      const py = 46 + Math.floor(idx / 2) * 76;
+      const r = Math.max(16, Math.min(26, (p.dimensions_cm?.width || 4) * 3.2));
+      const targetY = Math.max(mainCy - mainRy + 14, Math.min(mainCy + mainRy - 14, py));
+      return `
+        <g>
+          <path d="M${px - r - 6},${py} Q${(px + mainCx) / 2},${py - 16} ${mainCx + mainRx + 4},${targetY}" fill="none" stroke="#C85A32" stroke-width="2" stroke-dasharray="5 4"/>
+          <polygon points="${mainCx + mainRx + 2},${targetY} ${mainCx + mainRx + 10},${targetY - 4} ${mainCx + mainRx + 10},${targetY + 4}" fill="#C85A32"/>
+          <circle cx="${px}" cy="${py}" r="${r}" fill="${p.color_hex}" fill-opacity="0.9" stroke="#2A241F" stroke-width="1.5"/>
+          <circle cx="${px - r + 4}" cy="${py - r + 4}" r="9" fill="#2A241F"/>
+          <text x="${px - r + 4}" y="${py - r + 7.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${idx + 1}</text>
+          <text x="${px}" y="${py + r + 14}" text-anchor="middle" font-size="10" font-weight="600" fill="#2A241F">${(p.name || "").slice(0, 16)}</text>
+        </g>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="assembly-visual-box">
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="180">
+        <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="#FBF8F3" stroke="#E6DCCF"/>
+        ${mainShape}
+        <text x="${mainCx}" y="${mainCy + mainRy + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#2A241F">${(main.name || "Thân chính").slice(0, 22)}</text>
+        ${attachments}
+      </svg>
+    </div>
+  `;
+}
+
+// === standalone_engine.js ===
+/**
+ * Client-side Pattern Engine, Canvas 2D Object Analyzer & Gemini Vision adapter
+ * Used when running LenCraft Studio as a single standalone HTML file (file:// or static host).
+ */
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function formatCrochetToken(token, notation) {
+  const mapping = {
+    us: { MR: "MR", ch: "ch", sc: "sc", hdc: "hdc", dc: "dc", inc: "inc", dec: "dec", "sl st": "sl st", BLO: "BLO", FLO: "FLO" },
+    uk: { MR: "MR", ch: "ch", sc: "dc", hdc: "htr", dc: "tr", inc: "inc", dec: "dec", "sl st": "sl st", BLO: "BLO", FLO: "FLO" },
+    vi: { MR: "VTMT", ch: "bính", sc: "X", hdc: "T", dc: "F", inc: "V", dec: "A", "sl st": "sl", BLO: "BLO", FLO: "FLO" },
+  };
+  return (mapping[notation] || mapping.us)[token] || token;
+}
+
+function distributeChangesCrochet(currSts, targetSts, notation, blo = false) {
+  const scLbl = formatCrochetToken("sc", notation);
+  const incLbl = formatCrochetToken("inc", notation);
+  const decLbl = formatCrochetToken("dec", notation);
+  const bloTag = blo ? `[${formatCrochetToken("BLO", notation)}] ` : "";
+
+  const delta = targetSts - currSts;
+  if (delta === 0) {
+    return {
+      instr: `${bloTag}${currSts} ${scLbl}`,
+      newSts: currSts,
+      used: blo ? ["BLO", "sc"] : ["sc"],
+      vg: [{ seq: [{ op: "sc", count: currSts }], repeat: 1, blo }],
+    };
+  }
+
+  if (delta > 0) {
+    const actualInc = Math.min(delta, currSts);
+    const plainSc = currSts - actualInc;
+    const newTotal = currSts + actualInc;
+    const used = ["sc", "inc"].concat(blo ? ["BLO"] : []);
+
+    if (plainSc === 0) {
+      return {
+        instr: `${bloTag}${actualInc} ${incLbl}`,
+        newSts: newTotal,
+        used,
+        vg: [{ seq: [{ op: "inc", count: 1 }], repeat: actualInc, blo }],
+      };
+    }
+
+    const g = gcd(actualInc, plainSc);
+    if (g > 1 && actualInc / g === 1) {
+      const nBetween = plainSc / g;
+      return {
+        instr: `${bloTag}(${nBetween} ${scLbl}, ${incLbl}) × ${g}`,
+        newSts: newTotal,
+        used,
+        vg: [{ seq: [{ op: "sc", count: nBetween }, { op: "inc", count: 1 }], repeat: g, blo }],
+      };
+    }
+
+    const base = Math.floor(plainSc / actualInc);
+    const rem = plainSc % actualInc;
+    const parts = [];
+    const vg = [];
+    if (rem > 0) {
+      parts.push(`(${base + 1} ${scLbl}, ${incLbl}) × ${rem}`);
+      vg.push({ seq: [{ op: "sc", count: base + 1 }, { op: "inc", count: 1 }], repeat: rem, blo });
+    }
+    if (actualInc - rem > 0) {
+      if (base === 0) {
+        parts.push(`${actualInc - rem} ${incLbl}`);
+        vg.push({ seq: [{ op: "inc", count: 1 }], repeat: actualInc - rem, blo });
+      } else {
+        parts.push(`(${base} ${scLbl}, ${incLbl}) × ${actualInc - rem}`);
+        vg.push({ seq: [{ op: "sc", count: base }, { op: "inc", count: 1 }], repeat: actualInc - rem, blo });
+      }
+    }
+    return { instr: bloTag + parts.join(", "), newSts: newTotal, used, vg };
+  }
+
+  const maxDec = Math.floor(currSts / 2);
+  const actualDec = Math.min(Math.abs(delta), maxDec);
+  if (actualDec === 0) {
+    return {
+      instr: `${bloTag}${currSts} ${scLbl}`,
+      newSts: currSts,
+      used: ["sc"],
+      vg: [{ seq: [{ op: "sc", count: currSts }], repeat: 1, blo }],
+    };
+  }
+
+  const plainSc = currSts - 2 * actualDec;
+  const newTotal = currSts - actualDec;
+  const used = ["sc", "dec"].concat(blo ? ["BLO"] : []);
+
+  if (plainSc === 0) {
+    return {
+      instr: `${bloTag}${actualDec} ${decLbl}`,
+      newSts: newTotal,
+      used,
+      vg: [{ seq: [{ op: "dec", count: 1 }], repeat: actualDec, blo }],
+    };
+  }
+
+  const g = gcd(actualDec, plainSc);
+  if (g > 1 && actualDec / g === 1) {
+    const nBetween = plainSc / g;
+    return {
+      instr: `${bloTag}(${nBetween} ${scLbl}, ${decLbl}) × ${g}`,
+      newSts: newTotal,
+      used,
+      vg: [{ seq: [{ op: "sc", count: nBetween }, { op: "dec", count: 1 }], repeat: g, blo }],
+    };
+  }
+
+  const base = Math.floor(plainSc / actualDec);
+  const rem = plainSc % actualDec;
+  const parts = [];
+  const vg = [];
+  if (rem > 0) {
+    parts.push(`(${base + 1} ${scLbl}, ${decLbl}) × ${rem}`);
+    vg.push({ seq: [{ op: "sc", count: base + 1 }, { op: "dec", count: 1 }], repeat: rem, blo });
+  }
+  if (actualDec - rem > 0) {
+    if (base === 0) {
+      parts.push(`${actualDec - rem} ${decLbl}`);
+      vg.push({ seq: [{ op: "dec", count: 1 }], repeat: actualDec - rem, blo });
+    } else {
+      parts.push(`(${base} ${scLbl}, ${decLbl}) × ${actualDec - rem}`);
+      vg.push({ seq: [{ op: "sc", count: base }, { op: "dec", count: 1 }], repeat: actualDec - rem, blo });
+    }
+  }
+  return { instr: bloTag + parts.join(", "), newSts: newTotal, used, vg };
+}
+
+function distributeChangesKnitting(currSts, targetSts, purlRidge = false) {
+  if (purlRidge && currSts === targetSts) {
+    return {
+      instr: `${currSts} P (tạo đường gân gập góc)`,
+      newSts: currSts,
+      used: ["P"],
+      vg: [{ seq: [{ op: "P", count: currSts }], repeat: 1 }],
+    };
+  }
+  const delta = targetSts - currSts;
+  if (delta === 0) {
+    return {
+      instr: `${currSts} K`,
+      newSts: currSts,
+      used: ["K"],
+      vg: [{ seq: [{ op: "K", count: currSts }], repeat: 1 }],
+    };
+  }
+  if (delta > 0) {
+    const actualInc = Math.min(delta, currSts);
+    const plainK = currSts - actualInc;
+    const newTotal = currSts + actualInc;
+    if (plainK === 0) {
+      return { instr: `${actualInc} kfb`, newSts: newTotal, used: ["kfb"], vg: [{ seq: [{ op: "kfb", count: 1 }], repeat: actualInc }] };
+    }
+    const g = gcd(actualInc, plainK);
+    if (g > 1 && actualInc / g === 1) {
+      const nK = plainK / g;
+      return {
+        instr: `(${nK} K, kfb) × ${g}`,
+        newSts: newTotal,
+        used: ["K", "kfb"],
+        vg: [{ seq: [{ op: "K", count: nK }, { op: "kfb", count: 1 }], repeat: g }],
+      };
+    }
+    const base = Math.floor(plainK / actualInc);
+    const rem = plainK % actualInc;
+    const parts = [];
+    const vg = [];
+    if (rem > 0) {
+      parts.push(`(${base + 1} K, kfb) × ${rem}`);
+      vg.push({ seq: [{ op: "K", count: base + 1 }, { op: "kfb", count: 1 }], repeat: rem });
+    }
+    if (actualInc - rem > 0) {
+      if (base > 0) {
+        parts.push(`(${base} K, kfb) × ${actualInc - rem}`);
+        vg.push({ seq: [{ op: "K", count: base }, { op: "kfb", count: 1 }], repeat: actualInc - rem });
+      } else {
+        parts.push(`${actualInc - rem} kfb`);
+        vg.push({ seq: [{ op: "kfb", count: 1 }], repeat: actualInc - rem });
+      }
+    }
+    return { instr: parts.join(", "), newSts: newTotal, used: ["K", "kfb"], vg };
+  }
+
+  const actualDec = Math.min(Math.abs(delta), Math.floor(currSts / 2));
+  if (actualDec === 0) {
+    return { instr: `${currSts} K`, newSts: currSts, used: ["K"], vg: [{ seq: [{ op: "K", count: currSts }], repeat: 1 }] };
+  }
+  const plainK = currSts - 2 * actualDec;
+  const newTotal = currSts - actualDec;
+  if (plainK === 0) {
+    return { instr: `${actualDec} k2tog`, newSts: newTotal, used: ["k2tog"], vg: [{ seq: [{ op: "k2tog", count: 1 }], repeat: actualDec }] };
+  }
+  const g = gcd(actualDec, plainK);
+  if (g > 1 && actualDec / g === 1) {
+    const nK = plainK / g;
+    return {
+      instr: `(${nK} K, k2tog) × ${g}`,
+      newSts: newTotal,
+      used: ["K", "k2tog"],
+      vg: [{ seq: [{ op: "K", count: nK }, { op: "k2tog", count: 1 }], repeat: g }],
+    };
+  }
+  const base = Math.floor(plainK / actualDec);
+  const rem = plainK % actualDec;
+  const parts = [];
+  const vg = [];
+  if (rem > 0) {
+    parts.push(`(${base + 1} K, k2tog) × ${rem}`);
+    vg.push({ seq: [{ op: "K", count: base + 1 }, { op: "k2tog", count: 1 }], repeat: rem });
+  }
+  if (actualDec - rem > 0) {
+    if (base > 0) {
+      parts.push(`(${base} K, k2tog) × ${actualDec - rem}`);
+      vg.push({ seq: [{ op: "K", count: base }, { op: "k2tog", count: 1 }], repeat: actualDec - rem });
+    } else {
+      parts.push(`${actualDec - rem} k2tog`);
+      vg.push({ seq: [{ op: "k2tog", count: 1 }], repeat: actualDec - rem });
+    }
+  }
+  return { instr: parts.join(", "), newSts: newTotal, used: ["K", "k2tog"], vg };
+}
+
+function radiusProfile(shape, widthCm, heightCm, topWidthCm, nRows, topTaper = 1.0) {
+  const rMax = Math.max(0.8, widthCm / 2.0);
+  const rTop = Math.max(0.6, (topWidthCm != null ? topWidthCm : widthCm) / 2.0);
+  const profile = [];
+
+  if (shape === "sphere") {
+    for (let i = 1; i <= nRows; i++) {
+      const t = i / (nRows + 1);
+      profile.push([Math.max(0.45, rMax * Math.sin(Math.PI * t)), false]);
+    }
+    return profile;
+  }
+  if (shape === "ellipsoid") {
+    for (let i = 1; i <= nRows; i++) {
+      const t = i / (nRows + 1);
+      const r = rMax * Math.sin(Math.PI * t) * (1.0 - (1.0 - topTaper) * Math.pow(t, 1.35));
+      profile.push([Math.max(0.45, r), false]);
+    }
+    return profile;
+  }
+  if (shape === "dome") {
+    const expandRows = Math.max(3, Math.round(nRows * 0.45));
+    for (let i = 1; i <= nRows; i++) {
+      const r = i <= expandRows ? rMax * Math.sin((Math.PI / 2) * (i / expandRows)) : rMax;
+      profile.push([Math.max(0.45, r), false]);
+    }
+    return profile;
+  }
+  if (shape === "cylinder" || shape === "frustum") {
+    let baseRows = Math.max(2, Math.round(rMax / Math.max(0.35, widthCm / Math.max(4, nRows))));
+    baseRows = Math.min(baseRows, Math.max(2, Math.floor(nRows / 3)));
+    const wallRows = Math.max(3, nRows - baseRows);
+    for (let i = 1; i <= baseRows; i++) {
+      profile.push([Math.max(0.45, rMax * (i / baseRows)), false]);
+    }
+    for (let j = 1; j <= wallRows; j++) {
+      const frac = j / wallRows;
+      const r = shape === "cylinder" ? rMax : rMax + (rTop - rMax) * frac;
+      profile.push([Math.max(0.5, r), j === 1]);
+    }
+    return profile;
+  }
+  if (shape === "cone" || shape === "ear_triangle") {
+    for (let i = 1; i <= nRows; i++) {
+      profile.push([0.45 + (rMax - 0.45) * (i / nRows), false]);
+    }
+    return profile;
+  }
+  if (shape === "flat_disc") {
+    const discRows = Math.max(2, Math.round(rMax / 0.42));
+    for (let i = 1; i <= discRows; i++) {
+      profile.push([Math.max(0.45, rMax * (i / discRows)), false]);
+    }
+    return profile;
+  }
+  if (shape === "tube_handle") {
+    for (let i = 0; i < nRows; i++) {
+      profile.push([Math.max(0.42, rMax), false]);
+    }
+    return profile;
+  }
+  for (let i = 1; i <= nRows; i++) {
+    profile.push([Math.max(0.45, rMax * Math.sin(Math.PI * (i / (nRows + 1)))), false]);
+  }
+  return profile;
+}
+
+function snapToSymmetry(sts, sym = 6, minSts = 6) {
+  if (sts <= minSts) return minSts;
+  return Math.max(minSts, Math.round(sts / sym) * sym);
+}
+
+function generatePartPatternJS(part, craft = "crochet", yarnId = "milk_cotton_50g", notation = "us") {
+  const data = window.__LENCRAFT_DATA__;
+  const yarn = data.yarn_map[yarnId] || data.yarn_profiles[0];
+  const stW = 10.0 / yarn.sts_per_10cm;
+  const rowH = 10.0 / yarn.rows_per_10cm;
+
+  const shape = part.shape || "sphere";
+  const name = part.name || "Thân chính";
+  const colorName = part.color_name || "Màu chủ đạo";
+  const colorHex = part.color_hex || "#E07A5F";
+  const widthCm = Math.max(1.5, Number(part.width_cm || 8.0));
+  const heightCm = Math.max(1.5, Number(part.height_cm || 8.0));
+  const topWidthCm = part.top_width_cm != null ? Math.max(1.2, Number(part.top_width_cm)) : null;
+  const topTaper = Number(part.top_taper || 1.0);
+  const quantity = Math.max(1, parseInt(part.quantity || 1, 10));
+  const openTop = part.open_top != null ? Boolean(part.open_top) : ["cylinder", "frustum", "dome", "tube_handle", "ear_triangle"].includes(shape);
+  const stuffing = part.stuffing != null ? Boolean(part.stuffing) : ["sphere", "ellipsoid", "cone", "ear_triangle"].includes(shape);
+
+  const rowsOut = [];
+  let totalStitches = 0;
+
+  if (shape === "flat_rect") {
+    const nSts = Math.max(4, Math.round(widthCm / stW));
+    const nRows = Math.max(3, Math.round(heightCm / rowH));
+    if (craft === "crochet") {
+      const chLbl = formatCrochetToken("ch", notation);
+      const scLbl = formatCrochetToken("sc", notation);
+      rowsOut.push({
+        row: 0,
+        label: "Bắt đầu",
+        instruction: `${nSts + 1} ${chLbl} (bỏ 1 bính tính từ kim)`,
+        stitch_count: nSts,
+        stitches: ["ch"],
+        visual_groups: [{ seq: [{ op: "ch", count: nSts }], repeat: 1 }],
+        note: "Dây bính nền giữ đều tay.",
+      });
+      for (let r = 1; r <= nRows; r++) {
+        rowsOut.push({
+          row: r,
+          label: `Hàng ${r}`,
+          instruction: `${nSts} ${scLbl}, 1 ${chLbl} quay đầu`,
+          stitch_count: nSts,
+          stitches: ["sc", "ch"],
+          visual_groups: [{ seq: [{ op: "sc", count: nSts }, { op: "ch", count: 1 }], repeat: 1 }],
+          note: r < nRows ? "Lật mặt sau để móc tiếp." : "Cắt sợi, chừa đuôi khâu.",
+        });
+        totalStitches += nSts;
+      }
+    } else {
+      rowsOut.push({
+        row: 0,
+        label: "Bắt mũi",
+        instruction: `CO ${nSts} mũi lên que đan`,
+        stitch_count: nSts,
+        stitches: ["CO"],
+        visual_groups: [{ seq: [{ op: "CO", count: nSts }], repeat: 1 }],
+        note: "Bắt mũi kiểu đuôi dài.",
+      });
+      for (let r = 1; r <= nRows; r++) {
+        const isOdd = r % 2 === 1;
+        const st = isOdd ? "K" : "P";
+        rowsOut.push({
+          row: r,
+          label: `Hàng ${r}`,
+          instruction: `${nSts} ${st} (${isOdd ? "mặt phải" : "mặt trái"})`,
+          stitch_count: nSts,
+          stitches: [st],
+          visual_groups: [{ seq: [{ op: st, count: nSts }], repeat: 1 }],
+          note: r === nRows ? "Chiết mũi (BO) ở hàng cuối." : "",
+        });
+        totalStitches += nSts;
+      }
+    }
+  } else {
+    const nRows = Math.max(4, Math.round(heightCm / rowH));
+    const profile = radiusProfile(shape, widthCm, heightCm, topWidthCm, nRows, topTaper);
+    const maxR = Math.max(...profile.map((x) => x[0]));
+    const maxSts = Math.max(6, Math.round((2 * Math.PI * maxR) / stW));
+
+    let sym = 6;
+    let startSts = 6;
+    if (shape === "ear_triangle" || maxSts <= 14) {
+      sym = 4;
+      startSts = 4;
+    } else if (shape === "tube_handle") {
+      sym = 6;
+      startSts = Math.max(6, Math.min(12, snapToSymmetry(maxSts, 2, 6)));
+    }
+
+    let currSts = startSts;
+    if (craft === "crochet") {
+      rowsOut.push({
+        row: 1,
+        label: "R1",
+        instruction: `${formatCrochetToken("MR", notation)} ${startSts} ${formatCrochetToken("sc", notation)}`,
+        stitch_count: startSts,
+        stitches: ["MR", "sc"],
+        visual_groups: [{ seq: [{ op: "MR", count: 1 }, { op: "sc", count: startSts }], repeat: 1 }],
+        note: "Siết khít tâm vòng tròn ma thuật và gắn kim đánh dấu đầu hàng.",
+      });
+    } else {
+      rowsOut.push({
+        row: 1,
+        label: "R1",
+        instruction: `CO ${startSts} mũi, chia đều lên 3-4 que 2 đầu (đan vòng)`,
+        stitch_count: startSts,
+        stitches: ["CO"],
+        visual_groups: [{ seq: [{ op: "CO", count: startSts }], repeat: 1 }],
+        note: "Nối vòng cẩn thận tránh xoắn mũi.",
+      });
+    }
+    totalStitches += startSts;
+
+    let rowIdx = 2;
+    for (let idx = 1; idx < profile.length; idx++) {
+      const [targetR, isBend] = profile[idx];
+      const rawTarget = Math.round((2 * Math.PI * targetR) / stW);
+      let targetSts = shape === "tube_handle" ? startSts : snapToSymmetry(rawTarget, sym, startSts);
+
+      if (targetSts > currSts) {
+        targetSts = Math.min(targetSts, currSts * 2);
+        if (["sphere", "ellipsoid", "dome"].includes(shape) && targetSts - currSts > sym * 2 && currSts >= sym * 2) {
+          targetSts = currSts + sym;
+        }
+      } else if (targetSts < currSts) {
+        targetSts = Math.max(targetSts, currSts - Math.floor(currSts / 2), startSts);
+        if (["sphere", "ellipsoid"].includes(shape) && currSts - targetSts > sym && currSts > sym * 2) {
+          targetSts = currSts - sym;
+        }
+      }
+      if (isBend) targetSts = currSts;
+
+      const res =
+        craft === "crochet"
+          ? distributeChangesCrochet(currSts, targetSts, notation, isBend)
+          : distributeChangesKnitting(currSts, targetSts, isBend);
+
+      let note = "";
+      if (isBend) note = "Tạo đường gập góc 90° chuyển từ đáy lên thành.";
+      else if (stuffing && idx === Math.floor(profile.length * 0.72) && res.newSts < currSts) {
+        note = "Bắt đầu nhồi bông gòn dần vào bên trong (nhồi chắc tay nhưng không hở mũi).";
+      }
+
+      rowsOut.push({
+        row: rowIdx,
+        label: `R${rowIdx}`,
+        instruction: res.instr,
+        stitch_count: res.newSts,
+        stitches: res.used,
+        visual_groups: res.vg,
+        note,
+      });
+      currSts = res.newSts;
+      totalStitches += res.newSts;
+      rowIdx++;
+    }
+
+    if (!openTop && (shape === "sphere" || shape === "ellipsoid") && currSts > 6) {
+      while (currSts > 6) {
+        const nextTarget = currSts <= 12 ? 6 : Math.max(6, currSts - Math.min(sym, Math.floor(currSts / 2)));
+        const res =
+          craft === "crochet"
+            ? distributeChangesCrochet(currSts, nextTarget, notation)
+            : distributeChangesKnitting(currSts, nextTarget);
+        rowsOut.push({
+          row: rowIdx,
+          label: `R${rowIdx}`,
+          instruction: res.instr,
+          stitch_count: res.newSts,
+          stitches: res.used,
+          visual_groups: res.vg,
+          note: res.newSts <= 12 ? "Nhồi thêm bông gòn đầy trước khi khâu đóng kín." : "",
+        });
+        currSts = res.newSts;
+        totalStitches += res.newSts;
+        rowIdx++;
+      }
+    }
+
+    if (craft === "crochet") {
+      const slLbl = formatCrochetToken("sl st", notation);
+      let finishInstr = `${slLbl} kết vòng, cắt sợi chừa đuôi dài 20cm để khâu ráp`;
+      if (!openTop && (shape === "sphere" || shape === "ellipsoid")) {
+        finishInstr = `${slLbl}, cắt sợi chừa 15cm, dùng kim khâu luồn qua cạnh trước 6 mũi cuối và rút khít`;
+      } else if (shape === "flat_disc") {
+        finishInstr = `${slLbl} vào chân kế tiếp, cắt sợi và giấu đuôi len`;
+      }
+      rowsOut.push({
+        row: rowIdx,
+        label: "Hoàn tất",
+        instruction: finishInstr,
+        stitch_count: currSts,
+        stitches: ["sl st"],
+        visual_groups: [{ seq: [{ op: "sl st", count: 1 }], repeat: 1 }],
+        note: "Gắn đánh dấu hoặc giấu sợi gọn gàng.",
+      });
+    } else {
+      const finishInstr =
+        !openTop && (shape === "sphere" || shape === "ellipsoid")
+          ? "Cắt len chừa 15cm, luồn kim qua tất cả mũi còn lại và rút khít"
+          : "BO (chiết hết mũi), chừa đuôi len 20cm để khâu ráp";
+      rowsOut.push({
+        row: rowIdx,
+        label: "Hoàn tất",
+        instruction: finishInstr,
+        stitch_count: currSts,
+        stitches: ["BO"],
+        visual_groups: [{ seq: [{ op: "BO", count: 1 }], repeat: 1 }],
+        note: "",
+      });
+    }
+  }
+
+  const cmPerSt = craft === "crochet" ? yarn.yarn_cm_per_sc : yarn.yarn_cm_per_knit;
+  const yarnMeters = Math.round(((totalStitches * quantity * cmPerSt) / 100.0) * 10) / 10;
+  const yarnGrams = Math.max(1.0, Math.round(((yarnMeters / yarn.meters_per_100g) * 100.0) * 10) / 10);
+
+  return {
+    id: part.id || name.toLowerCase().replace(/\s+/g, "_"),
+    name,
+    shape,
+    quantity,
+    color_name: colorName,
+    color_hex: colorHex,
+    dimensions_cm: { width: Math.round(widthCm * 10) / 10, height: Math.round(heightCm * 10) / 10 },
+    stuffing,
+    attach_to: part.attach_to || null,
+    attach_note: part.attach_note || "",
+    rows: rowsOut,
+    total_stitches_per_unit: totalStitches,
+    total_stitches: totalStitches * quantity,
+    yarn_meters: yarnMeters,
+    yarn_grams: yarnGrams,
+  };
+}
+
+function generateFullProjectJS(analysis, craft = "crochet", yarnId = "milk_cotton_50g", notation = "us", scaleFactor = 1.0) {
+  const data = window.__LENCRAFT_DATA__;
+  const yarn = data.yarn_map[yarnId] || data.yarn_profiles[0];
+  const rawParts = analysis.parts || [];
+  const generatedParts = rawParts.map((raw, idx) => {
+    const scaled = {
+      ...raw,
+      id: raw.id || `part_${idx + 1}`,
+      width_cm: Math.round(Number(raw.width_cm || 8.0) * scaleFactor * 10) / 10,
+      height_cm: Math.round(Number(raw.height_cm || 8.0) * scaleFactor * 10) / 10,
+      top_width_cm: raw.top_width_cm != null ? Math.round(Number(raw.top_width_cm) * scaleFactor * 10) / 10 : null,
+    };
+    return generatePartPatternJS(scaled, craft, yarnId, notation);
+  });
+
+  const colorTotals = {};
+  let totalStitches = 0;
+  let totalGrams = 0;
+  let totalMeters = 0;
+  const uniqueStitches = new Set();
+
+  for (const p of generatedParts) {
+    totalStitches += p.total_stitches;
+    totalGrams += p.yarn_grams;
+    totalMeters += p.yarn_meters;
+    const key = `${p.color_name}|${p.color_hex}`;
+    if (!colorTotals[key]) {
+      colorTotals[key] = { color_name: p.color_name, color_hex: p.color_hex, grams: 0, meters: 0 };
+    }
+    colorTotals[key].grams = Math.round((colorTotals[key].grams + p.yarn_grams) * 10) / 10;
+    colorTotals[key].meters = Math.round((colorTotals[key].meters + p.yarn_meters) * 10) / 10;
+    for (const r of p.rows) {
+      for (const st of r.stitches || []) uniqueStitches.add(st);
+    }
+  }
+
+  const assemblySteps = [];
+  let stepNum = 1;
+  for (const p of generatedParts) {
+    if (p.attach_note) {
+      assemblySteps.push({
+        step: `Bước ráp ${stepNum}`,
+        title: `Gắn ${p.name} (${p.quantity}×)`,
+        detail: p.attach_note,
+      });
+      stepNum++;
+    }
+  }
+  if (assemblySteps.length === 0) {
+    assemblySteps.push({
+      step: "Bước hoàn thiện",
+      title: "Giấu sợi & tạo dáng",
+      detail: "Dùng kim khâu len giấu toàn bộ đuôi sợi vào bên trong thân, nắn nhẹ để sản phẩm cân đối.",
+    });
+  }
+
+  const estMinutes = Math.max(15, Math.round(totalStitches / 24.0));
+  const needsStuffing = generatedParts.some((p) => p.stuffing);
+  const materials = [
+    { item: craft === "crochet" ? `Kim móc ${yarn.hook_mm} mm` : `Que đan vòng / 2 đầu ${yarn.needle_mm} mm`, detail: `Phù hợp ${yarn.name_vi}` },
+    { item: "Kim đánh dấu mũi (Stitch marker)", detail: "1–2 cái để đánh dấu đầu vòng" },
+    { item: "Kim khâu len đầu tù & kéo", detail: "Để ráp các bộ phận và giấu sợi" },
+  ];
+  if (needsStuffing) {
+    materials.push({ item: "Bông gòn bi nhồi thú", detail: `Khoảng ${Math.max(15, Math.round(totalGrams * 0.8))}g` });
+  }
+  for (const extra of analysis.extra_materials || []) {
+    materials.push({ item: extra, detail: "Trang trí hoàn thiện" });
+  }
+
+  return {
+    project_title: analysis.object_name || "Mẫu len tùy chỉnh",
+    category: analysis.category || "Amigurumi / Đồ thủ công",
+    confidence: analysis.confidence || 0.9,
+    analysis_mode: analysis.analysis_mode || "offline_cv",
+    analysis_summary: analysis.summary_vi || "",
+    craft,
+    craft_vi: craft === "crochet" ? "Móc len (Crochet)" : "Đan len (Knitting)",
+    notation,
+    yarn: {
+      id: yarn.id,
+      name_vi: yarn.name_vi,
+      hook_mm: yarn.hook_mm,
+      needle_mm: yarn.needle_mm,
+      gauge: `${Math.round(yarn.sts_per_10cm)} mũi × ${Math.round(yarn.rows_per_10cm)} hàng = 10×10 cm`,
+    },
+    scale_factor: scaleFactor,
+    stats: {
+      total_parts: generatedParts.reduce((a, p) => a + p.quantity, 0),
+      total_stitches: totalStitches,
+      total_grams: Math.round(totalGrams * 10) / 10,
+      total_meters: Math.round(totalMeters * 10) / 10,
+      estimated_minutes: estMinutes,
+    },
+    color_palette: Object.values(colorTotals),
+    materials,
+    required_stitches: Array.from(uniqueStitches).sort(),
+    parts: generatedParts,
+    assembly_steps: assemblySteps,
+  };
+}
+
+// --- CLIENT-SIDE CANVAS CV ANALYZER (No backend required!) ---
+function nearestYarnColorNameJS(r, g, b) {
+  const palette = window.__LENCRAFT_DATA__.yarn_colors;
+  let best = "Màu tùy chỉnh";
+  let bestD = Infinity;
+  for (const [name, [pr, pg, pb]] of palette) {
+    const d = (r - pr) ** 2 + (g - pg) ** 2 + (b - pb) ** 2;
+    if (d < bestD) {
+      bestD = d;
+      best = name;
+    }
+  }
+  return best;
+}
+
+function rgbToHexJS(r, g, b) {
+  return (
+    "#" +
+    [r, g, b]
+      .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase()
+  );
+}
+
+async function analyzeImageClientCV(dataUrl) {
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error("Không đọc được file ảnh."));
+    el.src = dataUrl;
+  });
+
+  const maxSide = 220;
+  const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+  const w = Math.max(48, Math.round(img.width * scale));
+  const h = Math.max(48, Math.round(img.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, w, h);
+  const px = ctx.getImageData(0, 0, w, h).data;
+
+  // Estimate background color from outer border ring
+  const br = [];
+  const bg = [];
+  const bb = [];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (x < 6 || x >= w - 6 || y < 6 || y >= h - 6) {
+        const i = (y * w + x) * 4;
+        br.push(px[i]);
+        bg.push(px[i + 1]);
+        bb.push(px[i + 2]);
+      }
+    }
+  }
+  br.sort((a, b) => a - b);
+  bg.sort((a, b) => a - b);
+  bb.sort((a, b) => a - b);
+  const mid = Math.floor(br.length / 2);
+  const bgR = br[mid];
+  const bgG = bg[mid];
+  const bgB = bb[mid];
+
+  // Distance map & adaptive threshold
+  const dists = new Float32Array(w * h);
+  let maxDist = 1;
+  for (let p = 0; p < w * h; p++) {
+    const i = p * 4;
+    const d = Math.hypot(px[i] - bgR, px[i + 1] - bgG, px[i + 2] - bgB);
+    dists[p] = d;
+    if (d > maxDist) maxDist = d;
+  }
+  const thresh = Math.max(28, maxDist * 0.24);
+  const mask = new Uint8Array(w * h);
+  let fgCount = 0;
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (dists[p] >= thresh) {
+        mask[p] = 1;
+        fgCount++;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  if (fgCount < w * h * 0.03) {
+    minX = Math.round(w * 0.18);
+    maxX = Math.round(w * 0.82);
+    minY = Math.round(h * 0.14);
+    maxY = Math.round(h * 0.86);
+    fgCount = (maxX - minX) * (maxY - minY);
+    for (let y = minY; y <= maxY; y++) {
+      for (let x = minX; x <= maxX; x++) mask[y * w + x] = 1;
+    }
+  }
+
+  const bw = Math.max(1, maxX - minX + 1);
+  const bh = Math.max(1, maxY - minY + 1);
+  const fillRatio = fgCount / (bw * bh);
+  const aspect = bh / bw;
+
+  const bandWidthRatio = (f0, f1) => {
+    const r0 = minY + Math.floor(bh * f0);
+    const r1 = Math.min(maxY, Math.max(r0, minY + Math.floor(bh * f1)));
+    const widths = [];
+    for (let y = r0; y <= r1; y++) {
+      let lx = -1, rx = -1;
+      for (let x = minX; x <= maxX; x++) {
+        if (mask[y * w + x]) {
+          if (lx === -1) lx = x;
+          rx = x;
+        }
+      }
+      if (lx !== -1) widths.push(rx - lx + 1);
+    }
+    if (widths.length === 0) return 0.5;
+    widths.sort((a, b) => a - b);
+    return widths[Math.floor(widths.length / 2)] / bw;
+  };
+
+  const topWR = bandWidthRatio(0.08, 0.25);
+  const midWR = bandWidthRatio(0.4, 0.6);
+  const botWR = bandWidthRatio(0.75, 0.92);
+
+  // Sample foreground colors & run tiny 3-means clustering
+  const fgSamples = [];
+  const step = Math.max(1, Math.floor(fgCount / 600));
+  let seen = 0;
+  for (let p = 0; p < w * h; p++) {
+    if (mask[p]) {
+      if (seen % step === 0) {
+        const i = p * 4;
+        fgSamples.push([px[i], px[i + 1], px[i + 2]]);
+      }
+      seen++;
+    }
+  }
+
+  const k = Math.min(3, Math.max(1, fgSamples.length));
+  const centers = [fgSamples[0], fgSamples[Math.floor(fgSamples.length / 2)], fgSamples[fgSamples.length - 1]].slice(0, k).map((c) => [...c]);
+  const counts = new Array(k).fill(0);
+  for (let iter = 0; iter < 8; iter++) {
+    const sums = Array.from({ length: k }, () => [0, 0, 0]);
+    counts.fill(0);
+    for (const s of fgSamples) {
+      let bi = 0, bd = Infinity;
+      for (let c = 0; c < k; c++) {
+        const d = (s[0] - centers[c][0]) ** 2 + (s[1] - centers[c][1]) ** 2 + (s[2] - centers[c][2]) ** 2;
+        if (d < bd) { bd = d; bi = c; }
+      }
+      sums[bi][0] += s[0]; sums[bi][1] += s[1]; sums[bi][2] += s[2];
+      counts[bi]++;
+    }
+    for (let c = 0; c < k; c++) {
+      if (counts[c] > 0) {
+        centers[c] = [sums[c][0] / counts[c], sums[c][1] / counts[c], sums[c][2] / counts[c]];
+      }
+    }
+  }
+
+  const extractedColors = centers
+    .map((c, idx) => ({
+      color_name: nearestYarnColorNameJS(c[0], c[1], c[2]),
+      color_hex: rgbToHexJS(c[0], c[1], c[2]),
+      ratio: Math.round((counts[idx] / Math.max(1, fgSamples.length)) * 100) / 100,
+    }))
+    .sort((a, b) => b.ratio - a.ratio);
+
+  const primary = extractedColors[0];
+  const secondary = extractedColors[1] && extractedColors[1].ratio >= 0.14 ? extractedColors[1] : null;
+  const estHeightCm = Math.round(Math.max(4.0, Math.min(18.0, 9.0 * aspect)) * 10) / 10;
+  const parts = [];
+  let shapeLabel = "";
+
+  if (aspect < 0.62) {
+    const shape = fillRatio > 0.68 ? "dome" : "flat_disc";
+    shapeLabel = "Khối vòm / đĩa tròn dẹt";
+    parts.push({
+      id: "main_body", name: "Phần thân chính", shape,
+      width_cm: 11.0, height_cm: Math.max(3.5, Math.round(11.0 * aspect * 10) / 10),
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: shape === "dome", stuffing: false,
+      attach_note: "Khối chính trích xuất từ đường bao vật thể thấp rộng.",
+    });
+  } else if (topWR < 0.45 * Math.max(0.2, botWR) && botWR > 0.65) {
+    shapeLabel = "Khối chóp nón thuôn đỉnh";
+    parts.push({
+      id: "main_body", name: "Thân hình nón", shape: "cone",
+      width_cm: 9.5, height_cm: estHeightCm,
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: true, stuffing: true,
+      attach_note: "Móc từ đỉnh nhọn mở rộng dần xuống đáy.",
+    });
+  } else if (topWR > botWR * 1.18 && midWR > 0.65) {
+    shapeLabel = "Khối chậu / ly loe miệng (Frustum)";
+    parts.push({
+      id: "main_body", name: "Thân hình thang mở miệng", shape: "frustum",
+      width_cm: Math.round(8.5 * (botWR / Math.max(0.3, topWR)) * 10) / 10,
+      top_width_cm: 9.5, height_cm: estHeightCm,
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: true, stuffing: false,
+      attach_note: "Đáy phẳng chuyển góc BLO và tăng mũi nhẹ lên miệng.",
+    });
+  } else if (Math.abs(topWR - botWR) < 0.16 && fillRatio > 0.78 && aspect >= 1.05) {
+    shapeLabel = "Khối trụ đứng (Cylinder)";
+    parts.push({
+      id: "main_body", name: "Thân trụ đứng", shape: "cylinder",
+      width_cm: 8.8, height_cm: estHeightCm,
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: true, stuffing: false,
+      attach_note: "Tạo đáy tròn, dùng hàng BLO dựng thành đứng.",
+    });
+  } else if (aspect >= 0.8 && aspect <= 1.25 && midWR >= topWR && midWR >= botWR) {
+    shapeLabel = "Khối cầu tròn (Sphere)";
+    parts.push({
+      id: "main_body", name: "Thân khối cầu", shape: "sphere",
+      width_cm: 9.0, height_cm: 8.8,
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: false, stuffing: true,
+      attach_note: "Tăng giảm mũi đối xứng 6 múi để tạo hình cầu tròn đều.",
+    });
+  } else {
+    const taper = Math.round(Math.max(0.55, Math.min(1.0, topWR / Math.max(0.35, botWR))) * 100) / 100;
+    shapeLabel = "Khối bầu dục / thuôn (Ellipsoid)";
+    parts.push({
+      id: "main_body", name: "Thân bầu dục chính", shape: "ellipsoid",
+      width_cm: 8.5, height_cm: estHeightCm, top_taper: taper,
+      quantity: 1, color_name: primary.color_name, color_hex: primary.color_hex,
+      open_top: false, stuffing: true,
+      attach_note: "Khối chính theo tỷ lệ chiều cao/rộng đo từ ảnh chụp.",
+    });
+  }
+
+  if (secondary) {
+    parts.push({
+      id: "accent_detail", name: "Chi tiết phối màu phụ", shape: "flat_disc",
+      width_cm: Math.round(parts[0].width_cm * 0.55 * 10) / 10, height_cm: 1.0,
+      quantity: 1, color_name: secondary.color_name, color_hex: secondary.color_hex,
+      open_top: false, stuffing: false, attach_to: "main_body",
+      attach_note: "Khâu đắp nổi lên mặt chính để tạo mảng màu thứ 2 như trong ảnh quét.",
+    });
+  }
+
+  if (fillRatio < 0.66 && aspect >= 0.75) {
+    parts.push({
+      id: "side_handle", name: "Quai / Tai phụ nhô cạnh", shape: "tube_handle",
+      width_cm: 2.2, height_cm: Math.round(estHeightCm * 0.55 * 10) / 10,
+      quantity: 1, color_name: (secondary || primary).color_name, color_hex: (secondary || primary).color_hex,
+      open_top: true, stuffing: true, attach_to: "main_body",
+      attach_note: "Phát hiện phần nhô ở cạnh đường bao — khâu gắn vào bên hông thân chính.",
+    });
+  }
+
+  return {
+    object_name: `Mẫu quét ảnh (${shapeLabel})`,
+    category: "Phân tích hình học trên trình duyệt (Standalone CV)",
+    confidence: 0.82,
+    analysis_mode: "offline_cv",
+    summary_vi: `Trình phân tích ảnh cục bộ đã tách nền vật thể (tỷ lệ cao/rộng = ${aspect.toFixed(2)}, độ lấp đầy = ${Math.round(fillRatio * 100)}%), nhận diện ${extractedColors.length} cụm màu len và rã thành ${parts.length} khối hình học.`,
+    vision_metrics: {
+      bbox: { x: minX, y: minY, w: bw, h: bh, img_w: w, img_h: h },
+      aspect_ratio: Math.round(aspect * 100) / 100,
+      fill_ratio: Math.round(fillRatio * 100) / 100,
+      extracted_colors: extractedColors,
+    },
+    extra_materials: [],
+    parts,
+  };
+}
+
+async function analyzeImageGeminiJS(dataUrl, apiKey, craft) {
+  let mime = "image/jpeg";
+  let b64 = dataUrl;
+  if (dataUrl.startsWith("data:") && dataUrl.includes(",")) {
+    const [hdr, body] = dataUrl.split(",", 2);
+    mime = hdr.split(";")[0].replace("data:", "") || "image/jpeg";
+    b64 = body;
+  }
+  const prompt = `Bạn là chuyên gia thiết kế chart móc len (Amigurumi) và đan len 3D. Hãy phân tích vật thể chính trong ảnh và rã thành các bộ phận hình học cơ bản (6-18cm). Kỹ thuật: ${craft}. Trả về DUY NHẤT JSON hợp lệ gồm object_name, category, confidence, summary_vi, extra_materials, parts (id, name, shape trong [sphere,ellipsoid,cylinder,frustum,cone,dome,flat_disc,flat_rect,tube_handle,ear_triangle], width_cm, height_cm, top_width_cm, top_taper, quantity, color_name, color_hex, open_top, stuffing, attach_to, attach_note).`;
+
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: b64 } }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+    }),
+  });
+  if (!resp.ok) throw new Error(`Gemini API HTTP ${resp.status}`);
+  const raw = await resp.json();
+  const parsed = JSON.parse(raw.candidates[0].content.parts[0].text);
+  parsed.analysis_mode = "gemini_vision";
+  return parsed;
+}
+
+function installStandaloneApi() {
+  const data = window.__LENCRAFT_DATA__;
+  if (!data) return;
+
+  window.__LENCRAFT_LOCAL_API__ = {
+    async get(url) {
+      if (url === "/api/health") return { status: "ok", has_env_gemini_key: false, standalone: true };
+      if (url === "/api/options") return { yarn_profiles: data.yarn_profiles, presets: data.presets_summary, shapes: data.shapes };
+      if (url.startsWith("/api/stitches")) return { stitches: data.stitches };
+      throw new Error(`Unknown standalone GET ${url}`);
+    },
+    async post(url, body) {
+      if (url === "/api/analyze") {
+        let analysis;
+        if (body.preset_id) {
+          const found = data.presets_full[body.preset_id];
+          if (!found) throw new Error(`Preset không tồn tại: ${body.preset_id}`);
+          analysis = JSON.parse(JSON.stringify(found));
+        } else if (body.image_base64) {
+          if (body.prefer_gemini && body.api_key) {
+            try {
+              analysis = await analyzeImageGeminiJS(body.image_base64, body.api_key, body.craft || "crochet");
+              try {
+                const cv = await analyzeImageClientCV(body.image_base64);
+                analysis.vision_metrics = cv.vision_metrics;
+              } catch {}
+            } catch (err) {
+              analysis = await analyzeImageClientCV(body.image_base64);
+              analysis.gemini_warning = err.message;
+            }
+          } else {
+            analysis = await analyzeImageClientCV(body.image_base64);
+          }
+        } else {
+          throw new Error("Cần cung cấp ảnh hoặc chọn mẫu thử.");
+        }
+        const project = generateFullProjectJS(analysis, body.craft || "crochet", body.yarn_id || "milk_cotton_50g", body.notation || "us", Number(body.scale_factor || 1.0));
+        return { analysis, project };
+      }
+      if (url === "/api/regenerate") {
+        const project = generateFullProjectJS(body.analysis, body.craft || "crochet", body.yarn_id || "milk_cotton_50g", body.notation || "us", Number(body.scale_factor || 1.0));
+        return { project };
+      }
+      throw new Error(`Unknown standalone POST ${url}`);
+    },
+  };
+}
+
+installStandaloneApi();
+
+// === app.js ===
+
+const STORAGE_KEY_API = "lencraft_gemini_key";
+const STORAGE_KEY_PREFER_GEMINI = "lencraft_prefer_gemini";
+const STORAGE_KEY_PROGRESS = "lencraft_row_progress";
+
+const state = {
+  options: { yarn_profiles: [], presets: [], shapes: [] },
+  stitches: [],
+  stitchMap: {},
+  craft: "crochet",
+  yarnId: "milk_cotton_50g",
+  notation: "us",
+  scaleFactor: 1.0,
+  analysis: null,
+  project: null,
+  activePartIndex: 0,
+  activeRowKey: null,
+  activeRowLabel: null,
+  visualMode: true,
+  stitchCounter: 0,
+  stitchTarget: 0,
+  doneRows: loadDoneRows(),
+  cameraStream: null,
+  lastImageDataUrl: null,
+};
+
+function loadDoneRows() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveDoneRows() {
+  localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(state.doneRows));
+}
+
+function getGeminiKey() {
+  return localStorage.getItem(STORAGE_KEY_API) || "";
+}
+
+function getPreferGemini() {
+  const val = localStorage.getItem(STORAGE_KEY_PREFER_GEMINI);
+  return val === null ? true : val === "true";
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// --- API HELPERS ---
+async function apiGet(url) {
+  if (window.__LENCRAFT_LOCAL_API__) {
+    return window.__LENCRAFT_LOCAL_API__.get(url);
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function apiPost(url, body) {
+  if (window.__LENCRAFT_LOCAL_API__) {
+    return window.__LENCRAFT_LOCAL_API__.post(url, body);
+  }
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+// --- INIT ---
+async function init() {
+  bindEvents();
+  updateAiBadge();
+
+  const [opts, stitchResp, health] = await Promise.all([
+    apiGet("/api/options"),
+    apiGet("/api/stitches"),
+    apiGet("/api/health"),
+  ]);
+
+  state.options = opts;
+  state.stitches = stitchResp.stitches;
+  state.stitchMap = Object.fromEntries(stitchResp.stitches.map((s) => [s.id, s]));
+
+  if (health.has_env_gemini_key && !getGeminiKey()) {
+    document.getElementById("ai-status-badge").textContent = "Gemini AI (Env)";
+  }
+
+  renderYarnSelect();
+  renderPresets();
+  renderStitchLibrary();
+
+  // Auto-load the Avocado preset on first paint so user sees a complete live example right away
+  await runAnalyze({ preset_id: "avocado" });
+}
+
+function bindEvents() {
+  // Top navigation tabs
+  document.querySelectorAll(".nav-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-tab").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+
+  // File upload & Drag/Drop
+  const fileInput = document.getElementById("file-input");
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (file) handleImageFile(file);
+  });
+
+  const previewBox = document.getElementById("scan-preview-box");
+  previewBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    previewBox.classList.add("drag-over");
+  });
+  previewBox.addEventListener("dragleave", () => previewBox.classList.remove("drag-over"));
+  previewBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    previewBox.classList.remove("drag-over");
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleImageFile(file);
+  });
+
+  // Camera
+  document.getElementById("btn-camera-toggle").addEventListener("click", openCamera);
+  document.getElementById("btn-camera-close").addEventListener("click", closeCamera);
+  document.getElementById("btn-snap-photo").addEventListener("click", captureFromCamera);
+
+  // Craft & Yarn config
+  document.querySelectorAll("#craft-toggle .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#craft-toggle .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.craft = btn.dataset.value;
+      regeneratePattern();
+    });
+  });
+
+  document.getElementById("yarn-select").addEventListener("change", (e) => {
+    state.yarnId = e.target.value;
+    regeneratePattern();
+  });
+
+  document.getElementById("notation-select").addEventListener("change", (e) => {
+    state.notation = e.target.value;
+    regeneratePattern();
+  });
+
+  const scaleRange = document.getElementById("scale-range");
+  scaleRange.addEventListener("input", (e) => {
+    state.scaleFactor = parseFloat(e.target.value);
+    document.getElementById("scale-label").textContent = `${state.scaleFactor.toFixed(1)}×`;
+  });
+  scaleRange.addEventListener("change", () => regeneratePattern());
+
+  // Add part
+  document.getElementById("btn-add-part").addEventListener("click", () => {
+    if (!state.analysis) return;
+    const idx = state.analysis.parts.length + 1;
+    state.analysis.parts.push({
+      id: `custom_${Date.now()}`,
+      name: `Chi tiết ${idx}`,
+      shape: "sphere",
+      width_cm: 4.5,
+      height_cm: 4.5,
+      quantity: 1,
+      color_name: "Màu tùy chọn",
+      color_hex: "#E07A5F",
+      open_top: false,
+      stuffing: true,
+      attach_note: "Khâu gắn lên thân chính ở vị trí mong muốn.",
+    });
+    renderPartsEditor();
+    regeneratePattern();
+  });
+
+  // Live Stitch Counter
+  document.getElementById("btn-stitch-plus").addEventListener("click", () => {
+    state.stitchCounter += 1;
+    updateCounterUI();
+  });
+  document.getElementById("btn-stitch-minus").addEventListener("click", () => {
+    state.stitchCounter = Math.max(0, state.stitchCounter - 1);
+    updateCounterUI();
+  });
+  document.getElementById("btn-stitch-reset").addEventListener("click", () => {
+    state.stitchCounter = 0;
+    updateCounterUI();
+  });
+
+  // Export & Reset
+  document.getElementById("btn-export-md").addEventListener("click", exportMarkdown);
+  document.getElementById("btn-reset-progress").addEventListener("click", () => {
+    state.doneRows = {};
+    saveDoneRows();
+    renderPatternPanel();
+  });
+
+  // Stitch Library filters
+  document.getElementById("lib-craft-filter").addEventListener("change", renderStitchLibrary);
+  document.getElementById("lib-level-filter").addEventListener("change", renderStitchLibrary);
+
+  // Modals
+  document.getElementById("btn-close-stitch-modal").addEventListener("click", () => closeModal("stitch-modal"));
+  document.querySelector("#stitch-modal .modal-backdrop").addEventListener("click", () => closeModal("stitch-modal"));
+
+  document.getElementById("btn-open-settings").addEventListener("click", () => {
+    document.getElementById("gemini-key-input").value = getGeminiKey();
+    document.getElementById("prefer-gemini-checkbox").checked = getPreferGemini();
+    document.getElementById("settings-modal").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-settings-modal").addEventListener("click", () => closeModal("settings-modal"));
+  document.querySelector("#settings-modal .modal-backdrop").addEventListener("click", () => closeModal("settings-modal"));
+
+  document.getElementById("btn-save-settings").addEventListener("click", () => {
+    const key = document.getElementById("gemini-key-input").value.trim();
+    const prefer = document.getElementById("prefer-gemini-checkbox").checked;
+    if (key) localStorage.setItem(STORAGE_KEY_API, key);
+    else localStorage.removeItem(STORAGE_KEY_API);
+    localStorage.setItem(STORAGE_KEY_PREFER_GEMINI, String(prefer));
+    updateAiBadge();
+    closeModal("settings-modal");
+  });
+
+  document.getElementById("btn-clear-key").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY_API);
+    document.getElementById("gemini-key-input").value = "";
+    updateAiBadge();
+  });
+}
+
+function closeModal(id) {
+  if (id === "stitch-modal") {
+    stopActiveStitchPlayer();
+  }
+  document.getElementById(id).classList.add("hidden");
+}
+
+function updateAiBadge() {
+  const badge = document.getElementById("ai-status-badge");
+  const hasKey = Boolean(getGeminiKey()) && getPreferGemini();
+  if (hasKey) {
+    badge.textContent = "Gemini Vision AI";
+  } else {
+    badge.textContent = window.__LENCRAFT_LOCAL_API__ ? "Offline CV (Độc lập)" : "Chế độ Offline CV";
+  }
+}
+
+function renderYarnSelect() {
+  const sel = document.getElementById("yarn-select");
+  sel.innerHTML = state.options.yarn_profiles
+    .map((y) => `<option value="${y.id}">${escapeHtml(y.name_vi)} (Móc ${y.hook_mm}mm / Đan ${y.needle_mm}mm)</option>`)
+    .join("");
+  sel.value = state.yarnId;
+}
+
+function renderPresets() {
+  const wrap = document.getElementById("presets-list");
+  wrap.innerHTML = state.options.presets
+    .map(
+      (p) => `
+      <button type="button" class="preset-btn" data-preset="${p.id}">
+        ${renderPresetIcon(p.id)}
+        <div>
+          <strong>${escapeHtml(p.object_name)}</strong>
+          <span>${p.parts_count} khối hình học</span>
+        </div>
+      </button>
+    `
+    )
+    .join("");
+
+  wrap.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.lastImageDataUrl = null;
+      resetScanCanvas();
+      runAnalyze({ preset_id: btn.dataset.preset });
+    });
+  });
+}
+
+// --- IMAGE & CAMERA ---
+function handleImageFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // Resize before upload so camera photos are fast
+      const maxDim = 720;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+      state.lastImageDataUrl = dataUrl;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      runAnalyze({ image_base64: dataUrl });
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function openCamera() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    alert("Trình duyệt không hỗ trợ truy cập camera. Hãy dùng nút 'Tải ảnh lên'.");
+    return;
+  }
+  try {
+    state.cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false,
+    });
+    const video = document.getElementById("camera-video");
+    video.srcObject = state.cameraStream;
+    document.getElementById("camera-box").classList.remove("hidden");
+  } catch (err) {
+    alert("Không thể mở camera: " + err.message);
+  }
+}
+
+function closeCamera() {
+  if (state.cameraStream) {
+    state.cameraStream.getTracks().forEach((t) => t.stop());
+    state.cameraStream = null;
+  }
+  document.getElementById("camera-box").classList.add("hidden");
+}
+
+function captureFromCamera() {
+  const video = document.getElementById("camera-video");
+  if (!video.videoWidth) return;
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+  canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+  state.lastImageDataUrl = dataUrl;
+  closeCamera();
+  runAnalyze({ image_base64: dataUrl });
+}
+
+function resetScanCanvas() {
+  document.getElementById("drop-zone").classList.remove("hidden");
+  document.getElementById("canvas-wrap").classList.add("hidden");
+}
+
+function drawScanOverlay(dataUrl, visionMetrics) {
+  if (!dataUrl) return;
+  const img = new Image();
+  img.onload = () => {
+    document.getElementById("drop-zone").classList.add("hidden");
+    document.getElementById("canvas-wrap").classList.remove("hidden");
+    const canvas = document.getElementById("scan-canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    const badgesWrap = document.getElementById("vision-badges");
+    if (visionMetrics?.bbox) {
+      const b = visionMetrics.bbox;
+      const sx = img.width / b.img_w;
+      const sy = img.height / b.img_h;
+      ctx.strokeStyle = "#C85A32";
+      ctx.lineWidth = Math.max(2, img.width * 0.008);
+      ctx.setLineDash([8, 4]);
+      ctx.strokeRect(b.x * sx, b.y * sy, b.w * sx, b.h * sy);
+
+      const swatches = (visionMetrics.extracted_colors || [])
+        .map(
+          (c) =>
+            `<span class="badge"><span class="swatch" style="background:${c.color_hex};width:10px;height:10px;margin-right:4px;"></span>${escapeHtml(c.color_name)}</span>`
+        )
+        .join("");
+      badgesWrap.innerHTML = `<span class="badge badge-sage">Tỉ lệ H/W: ${visionMetrics.aspect_ratio}</span>${swatches}`;
+    } else {
+      badgesWrap.innerHTML = "";
+    }
+  };
+  img.src = dataUrl;
+}
+
+// --- ANALYZE & REGENERATE ---
+async function runAnalyze(payload) {
+  try {
+    const req = {
+      ...payload,
+      craft: state.craft,
+      yarn_id: state.yarnId,
+      notation: state.notation,
+      scale_factor: state.scaleFactor,
+      api_key: getGeminiKey() || undefined,
+      prefer_gemini: getPreferGemini(),
+    };
+    const res = await apiPost("/api/analyze", req);
+    state.analysis = res.analysis;
+    state.project = res.project;
+    state.activePartIndex = 0;
+
+    if (state.lastImageDataUrl) {
+      drawScanOverlay(state.lastImageDataUrl, res.analysis.vision_metrics);
+    }
+    renderPartsEditor();
+    renderPatternPanel();
+  } catch (err) {
+    alert("Lỗi phân tích: " + err.message);
+  }
+}
+
+let regenTimer = null;
+function regeneratePatternDebounced() {
+  clearTimeout(regenTimer);
+  regenTimer = setTimeout(regeneratePattern, 220);
+}
+
+async function regeneratePattern() {
+  if (!state.analysis) return;
+  try {
+    const res = await apiPost("/api/regenerate", {
+      analysis: state.analysis,
+      craft: state.craft,
+      yarn_id: state.yarnId,
+      notation: state.notation,
+      scale_factor: state.scaleFactor,
+    });
+    state.project = res.project;
+    if (state.activePartIndex >= state.project.parts.length) {
+      state.activePartIndex = 0;
+    }
+    renderBlueprintOnly();
+    renderPatternPanel();
+  } catch (err) {
+    console.error("Regenerate error:", err);
+  }
+}
+
+function renderBlueprintOnly() {
+  const bp = document.getElementById("blueprint-preview");
+  if (state.analysis) {
+    bp.innerHTML = renderBlueprintSVG(state.analysis.parts);
+  }
+}
+
+// --- PARTS EDITOR ---
+function renderPartsEditor() {
+  const block = document.getElementById("parts-editor-block");
+  if (!state.analysis) {
+    block.classList.add("hidden");
+    return;
+  }
+  block.classList.remove("hidden");
+  renderBlueprintOnly();
+
+  const list = document.getElementById("parts-list");
+  list.innerHTML = state.analysis.parts
+    .map((part, idx) => {
+      const shapeOpts = state.options.shapes
+        .map((s) => `<option value="${s.id}" ${s.id === part.shape ? "selected" : ""}>${escapeHtml(s.name)}</option>`)
+        .join("");
+
+      return `
+        <div class="part-editor-card" data-idx="${idx}">
+          <div class="part-editor-top">
+            <input type="color" class="part-color" value="${escapeHtml(part.color_hex || "#E07A5F")}" title="Màu len" />
+            <input type="text" class="input part-name" value="${escapeHtml(part.name)}" placeholder="Tên bộ phận" />
+            ${
+              state.analysis.parts.length > 1
+                ? `<button type="button" class="btn btn-sm btn-ghost part-del" title="Xóa khối">✕</button>`
+                : ""
+            }
+          </div>
+          <div class="part-editor-grid">
+            <div>
+              <label>Hình khối 3D</label>
+              <select class="input part-shape">${shapeOpts}</select>
+            </div>
+            <div>
+              <label>Rộng (cm)</label>
+              <input type="number" step="0.5" min="1.5" max="35" class="input part-w" value="${part.width_cm}" />
+            </div>
+            <div>
+              <label>Cao (cm)</label>
+              <input type="number" step="0.5" min="1.5" max="40" class="input part-h" value="${part.height_cm}" />
+            </div>
+            <div>
+              <label>SL</label>
+              <input type="number" step="1" min="1" max="12" class="input part-qty" value="${part.quantity || 1}" />
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  list.querySelectorAll(".part-editor-card").forEach((card) => {
+    const idx = Number(card.dataset.idx);
+    const part = state.analysis.parts[idx];
+
+    card.querySelector(".part-name").addEventListener("input", (e) => {
+      part.name = e.target.value;
+      regeneratePatternDebounced();
+    });
+    card.querySelector(".part-color").addEventListener("input", (e) => {
+      part.color_hex = e.target.value;
+      renderBlueprintOnly();
+      regeneratePatternDebounced();
+    });
+    card.querySelector(".part-shape").addEventListener("change", (e) => {
+      part.shape = e.target.value;
+      part.open_top = ["cylinder", "frustum", "dome", "tube_handle", "ear_triangle"].includes(part.shape);
+      part.stuffing = ["sphere", "ellipsoid", "cone", "ear_triangle"].includes(part.shape);
+      renderBlueprintOnly();
+      regeneratePattern();
+    });
+    card.querySelector(".part-w").addEventListener("change", (e) => {
+      part.width_cm = Math.max(1.5, parseFloat(e.target.value) || 5);
+      renderBlueprintOnly();
+      regeneratePattern();
+    });
+    card.querySelector(".part-h").addEventListener("change", (e) => {
+      part.height_cm = Math.max(1.5, parseFloat(e.target.value) || 5);
+      renderBlueprintOnly();
+      regeneratePattern();
+    });
+    card.querySelector(".part-qty").addEventListener("change", (e) => {
+      part.quantity = Math.max(1, parseInt(e.target.value, 10) || 1);
+      renderBlueprintOnly();
+      regeneratePattern();
+    });
+    const delBtn = card.querySelector(".part-del");
+    if (delBtn) {
+      delBtn.addEventListener("click", () => {
+        state.analysis.parts.splice(idx, 1);
+        renderPartsEditor();
+        regeneratePattern();
+      });
+    }
+  });
+}
+
+// --- PATTERN DISPLAY ---
+function renderPatternPanel() {
+  const empty = document.getElementById("pattern-empty");
+  const content = document.getElementById("pattern-content");
+  const p = state.project;
+  if (!p) {
+    empty.classList.remove("hidden");
+    content.classList.add("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  content.classList.remove("hidden");
+
+  const modeLabels = {
+    preset: "Mẫu chuẩn 3D",
+    offline_cv: "Phân tích OpenCV Offline",
+    gemini_vision: "Gemini Vision AI",
+  };
+  document.getElementById("proj-mode-badge").textContent = modeLabels[p.analysis_mode] || p.analysis_mode;
+  document.getElementById("proj-craft-badge").textContent = p.craft_vi;
+  document.getElementById("proj-confidence-badge").textContent = `Độ khớp ${Math.round((p.confidence || 0.9) * 100)}%`;
+  document.getElementById("proj-title").textContent = p.project_title;
+  document.getElementById("proj-summary").textContent = p.analysis_summary;
+
+  const warnBox = document.getElementById("proj-warning");
+  if (state.analysis?.gemini_warning) {
+    warnBox.textContent = `Lưu ý Gemini API (${state.analysis.gemini_warning}) — đã tự động chuyển sang Offline CV.`;
+    warnBox.classList.remove("hidden");
+  } else {
+    warnBox.classList.add("hidden");
+  }
+
+  document.getElementById("stat-stitches").textContent = p.stats.total_stitches.toLocaleString("vi-VN");
+  document.getElementById("stat-yarn").textContent = `${p.stats.total_grams}g (${p.stats.total_meters}m)`;
+  document.getElementById("stat-parts").textContent = `${p.stats.total_parts} phần`;
+  document.getElementById("stat-time").textContent = `~${p.stats.estimated_minutes} phút`;
+
+  // Palette
+  document.getElementById("palette-list").innerHTML = p.color_palette
+    .map(
+      (c) => `
+      <div class="palette-item">
+        <span class="swatch-wrap">
+          <span class="swatch" style="background:${escapeHtml(c.color_hex)}"></span>
+          <strong>${escapeHtml(c.color_name)}</strong>
+        </span>
+        <span>${c.grams}g (${c.meters}m)</span>
+      </div>
+    `
+    )
+    .join("");
+
+  // Materials
+  document.getElementById("gauge-info").innerHTML = `<strong>${escapeHtml(p.yarn.name_vi)}</strong> · Gauge: ${escapeHtml(p.yarn.gauge)}`;
+  document.getElementById("materials-list").innerHTML = p.materials
+    .map((m) => `<li><strong>${escapeHtml(m.item)}</strong> — ${escapeHtml(m.detail)}</li>`)
+    .join("");
+
+  // Required Stitches Chips
+  document.getElementById("required-stitches-chips").innerHTML = p.required_stitches
+    .map((st) => {
+      const info = state.stitchMap[st];
+      const label = info ? `${st} (${info.name_vi.split("(")[0].trim()})` : st;
+      return `<button type="button" class="stitch-chip" data-stitch="${escapeHtml(st)}">${escapeHtml(label)}</button>`;
+    })
+    .join("");
+  document.querySelectorAll("#required-stitches-chips .stitch-chip").forEach((chip) => {
+    chip.addEventListener("click", () => openStitchModal(chip.dataset.stitch));
+  });
+
+  // Part tabs
+  const tabsWrap = document.getElementById("part-tabs");
+  tabsWrap.innerHTML = p.parts
+    .map(
+      (part, idx) => `
+      <button type="button" class="part-tab ${idx === state.activePartIndex ? "active" : ""}" data-pidx="${idx}">
+        <span class="swatch" style="background:${escapeHtml(part.color_hex)}"></span>
+        ${escapeHtml(part.name)} ${part.quantity > 1 ? `(×${part.quantity})` : ""}
+      </button>
+    `
+    )
+    .join("");
+  tabsWrap.querySelectorAll(".part-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activePartIndex = Number(btn.dataset.pidx);
+      renderPatternPanel();
+    });
+  });
+
+  renderActivePartRows();
+
+  // Assembly visual illustration + steps
+  const assemblyVisual = renderAssemblyVisualSVG(p.parts);
+  document.getElementById("assembly-steps").innerHTML =
+    assemblyVisual +
+    p.assembly_steps
+      .map(
+        (a) => `
+      <div class="assembly-item">
+        <strong>${escapeHtml(a.step)} — ${escapeHtml(a.title)}:</strong> ${escapeHtml(a.detail)}
+      </div>
+    `
+      )
+      .join("");
+}
+
+function renderActivePartRows() {
+  const part = state.project.parts[state.activePartIndex];
+  if (!part) return;
+
+  const view = document.getElementById("part-pattern-view");
+  const projKey = state.project.project_title;
+
+  const rowsHtml = part.rows
+    .map((r) => {
+      const rKey = `${projKey}::${part.id}::${r.label}`;
+      const isDone = Boolean(state.doneRows[rKey]);
+      const isActive = state.activeRowKey === rKey;
+      const symbolStrip = state.visualMode ? renderRowSymbolStrip(r) : "";
+      const primaryStitch = (r.stitches || []).find((s) => s !== "sc" && s !== "K") || (r.stitches || [])[0] || "sc";
+      const stitchBtns = (r.stitches || [])
+        .map((s) => `<button type="button" class="stitch-chip" data-stitch="${escapeHtml(s)}">${escapeHtml(s)}</button>`)
+        .join(" ");
+
+      return `
+        <div class="row-item ${isDone ? "done-row" : ""} ${isActive ? "active-row" : ""}" data-rkey="${escapeHtml(rKey)}" data-count="${r.stitch_count}" data-rlabel="${escapeHtml(r.label)}" data-primary-stitch="${escapeHtml(primaryStitch)}">
+          <input type="checkbox" class="row-check" ${isDone ? "checked" : ""} aria-label="Đánh dấu xong ${escapeHtml(r.label)}" />
+          <span class="row-label">${escapeHtml(r.label)}</span>
+          <div>
+            ${symbolStrip}
+            <div class="row-instr">${escapeHtml(r.instruction)}</div>
+            ${r.note ? `<span class="row-note">💡 ${escapeHtml(r.note)}</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm btn-secondary btn-row-video" data-stitch="${escapeHtml(primaryStitch)}" title="Xem video mô phỏng thao tác hàng này">🎬 Video</button>
+            ${stitchBtns}
+            <span class="row-count-pill">[${r.stitch_count} mũi]</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const layerSvg = state.visualMode
+    ? renderPartLayerSVG(part, state.activeRowLabel || part.rows[0]?.label, state.doneRows, projKey)
+    : "";
+
+  view.innerHTML = `
+    <div class="part-header-bar">
+      <div>
+        <strong>${escapeHtml(part.name)}</strong>
+        <span style="color:var(--text-muted);font-size:0.84rem;">
+          · Kích thước ~${part.dimensions_cm.width} × ${part.dimensions_cm.height} cm · Số lượng: ${part.quantity}
+          ${part.stuffing ? " · Có nhồi bông" : ""}
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btn-toggle-visual-mode" class="btn btn-sm ${state.visualMode ? "btn-primary" : "btn-secondary"}">
+          ${state.visualMode ? "🎨 Chế độ Hình ảnh: BẬT" : "📝 Chế độ Ký hiệu chữ"}
+        </button>
+        <span class="badge badge-warm">${part.yarn_grams}g len (${part.yarn_meters}m)</span>
+      </div>
+    </div>
+    <div class="${state.visualMode ? "part-visual-layout" : ""}">
+      <div class="rows-list">${rowsHtml}</div>
+      ${layerSvg}
+    </div>
+  `;
+
+  view.querySelector("#btn-toggle-visual-mode").addEventListener("click", () => {
+    state.visualMode = !state.visualMode;
+    renderActivePartRows();
+  });
+
+  view.querySelectorAll(".row-item").forEach((rowEl) => {
+    const rKey = rowEl.dataset.rkey;
+    const target = Number(rowEl.dataset.count) || 0;
+    const rLabel = rowEl.dataset.rlabel;
+
+    rowEl.querySelector(".row-check").addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.doneRows[rKey] = e.target.checked;
+      saveDoneRows();
+      renderActivePartRows();
+    });
+
+    rowEl.addEventListener("click", (e) => {
+      const stitchTarget = e.target.closest("[data-stitch]");
+      if (stitchTarget) {
+        e.stopPropagation();
+        openStitchModal(stitchTarget.dataset.stitch);
+        return;
+      }
+      state.activeRowKey = rKey;
+      state.activeRowLabel = rLabel;
+      state.stitchCounter = 0;
+      state.stitchTarget = target;
+      document.getElementById("counter-active-row").textContent = `Đang theo dõi: ${part.name} — ${rLabel}`;
+      updateCounterUI();
+      renderActivePartRows();
+    });
+  });
+}
+
+function updateCounterUI() {
+  document.getElementById("stitch-counter-val").textContent = String(state.stitchCounter);
+  document.getElementById("stitch-counter-target").textContent =
+    state.stitchTarget > 0 ? `/ ${state.stitchTarget} mũi` : "/ -- mũi";
+}
+
+// --- STITCH LIBRARY & MODAL ---
+function renderStitchLibrary() {
+  const craft = document.getElementById("lib-craft-filter").value;
+  const level = document.getElementById("lib-level-filter").value;
+  const grid = document.getElementById("stitch-library-grid");
+
+  const items = state.stitches.filter((s) => {
+    if (craft !== "all" && s.craft !== craft) return false;
+    if (level !== "all" && s.level !== level) return false;
+    return true;
+  });
+
+  grid.innerHTML = items
+    .map(
+      (s) => `
+      <article class="stitch-card" data-stitch="${escapeHtml(s.id)}">
+        <div class="stitch-card-head">
+          <div>
+            <div class="stitch-card-title">${escapeHtml(s.name_vi)}</div>
+            <small style="color:var(--text-muted)">US: <code>${escapeHtml(s.us)}</code> · UK: <code>${escapeHtml(s.uk)}</code> · VN: <code>${escapeHtml(s.vi_short)}</code></small>
+          </div>
+          <span class="badge ${s.level === "basic" ? "badge-sage" : s.level === "intermediate" ? "badge-amber" : "badge-warm"}">
+            ${escapeHtml(s.level_vi)}
+          </span>
+        </div>
+        <div class="stitch-card-svg">${renderStitchDiagram(s.diagram_type)}</div>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted)">${escapeHtml(s.summary_vi)}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+          <span class="badge badge-warm">🎬 Bấm để xem Video mô phỏng</span>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+
+  grid.querySelectorAll(".stitch-card").forEach((card) => {
+    card.addEventListener("click", () => openStitchModal(card.dataset.stitch));
+  });
+}
+
+function openStitchModal(stitchId) {
+  const s = state.stitchMap[stitchId];
+  const body = document.getElementById("stitch-modal-body");
+  if (!s) {
+    stopActiveStitchPlayer();
+    body.innerHTML = `<h3>Ký hiệu: ${escapeHtml(stitchId)}</h3><p>Chưa có hướng dẫn chi tiết cho ký hiệu này.</p>`;
+  } else {
+    const activeColor = state.project?.parts?.[state.activePartIndex]?.color_hex || "#C85A32";
+    const ytQuery = encodeURIComponent(`${s.craft === "knitting" ? "how to knit" : "how to crochet"} ${s.name_en} tutorial`);
+    body.innerHTML = `
+      <div class="hero-tags" style="margin-bottom:8px;">
+        <span class="badge badge-warm">${s.craft === "crochet" ? "Móc len" : "Đan len"}</span>
+        <span class="badge badge-sage">${escapeHtml(s.level_vi)}</span>
+        <span class="badge">US: ${escapeHtml(s.us)} | UK: ${escapeHtml(s.uk)} | VN: ${escapeHtml(s.vi_short)}</span>
+      </div>
+      <h3 style="margin:0 0 6px;">${escapeHtml(s.name_vi)}</h3>
+      <p style="color:var(--text-muted);font-size:0.86rem;margin-top:0;margin-bottom:10px;">${escapeHtml(s.summary_vi)}</p>
+      <div id="modal-video-player"></div>
+      <div class="assembly-item" style="background:var(--sage-soft);border-color:#c6dbb6;margin-top:10px;">
+        <strong>💡 Mẹo kỹ thuật:</strong> ${escapeHtml(s.tips_vi)}
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+        <a href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+          📺 Xem thêm video tay thật trên YouTube ↗
+        </a>
+      </div>
+    `;
+    document.getElementById("stitch-modal").classList.remove("hidden");
+    mountStitchPlayer(document.getElementById("modal-video-player"), s, activeColor);
+    return;
+  }
+  document.getElementById("stitch-modal").classList.remove("hidden");
+}
+
+// --- EXPORT MARKDOWN ---
+function exportMarkdown() {
+  const p = state.project;
+  if (!p) return;
+  const lines = [
+    `# ${p.project_title}`,
+    `- Kỹ thuật: ${p.craft_vi} (${p.notation.toUpperCase()})`,
+    `- Loại len: ${p.yarn.name_vi} (${p.yarn.gauge})`,
+    `- Tổng số mũi: ${p.stats.total_stitches} · Len ước tính: ${p.stats.total_grams}g (${p.stats.total_meters}m)`,
+    "",
+    "## Dụng cụ & Màu len",
+    ...p.color_palette.map((c) => `- ${c.color_name} (${c.color_hex}): ${c.grams}g`),
+    ...p.materials.map((m) => `- ${m.item}: ${m.detail}`),
+    "",
+  ];
+
+  for (const part of p.parts) {
+    lines.push(`## ${part.name} (SL: ${part.quantity}, ~${part.dimensions_cm.width}×${part.dimensions_cm.height}cm)`);
+    for (const r of part.rows) {
+      const note = r.note ? ` — *${r.note}*` : "";
+      lines.push(`- **${r.label}:** ${r.instruction} [${r.stitch_count} mũi]${note}`);
+    }
+    lines.push("");
+  }
+
+  lines.push("## Hướng dẫn khâu ráp");
+  for (const a of p.assembly_steps) {
+    lines.push(`1. **${a.title}:** ${a.detail}`);
+  }
+
+  const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${p.project_title.toLowerCase().replace(/\s+/g, "-")}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+init().catch((err) => console.error("Init failed:", err));
+})();
+</script>
+</body>
+</html>
