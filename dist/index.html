@@ -5181,7 +5181,7 @@ function buildPartMesh(part, role, offset, rotX = 0, rotY = 0, rotZ = 0, extra =
         const radScale = Math.sin(Math.min(Math.PI * 0.5, a));
         vx = Math.cos(phi) * Math.max(0.02, rxBase * radScale);
         vy = Math.sin(phi) * Math.max(0.02, ryHalf * radScale);
-        vz = Math.max(0.14, rzBase) * Math.cos(a);
+        vz = Math.max(0.05, rzBase - inset * 0.5) * Math.cos(a);
       }
 
       if (curve !== "none") {
@@ -5957,9 +5957,9 @@ function computeRestAndLiveStitchLayout(project, explodedVal, options = {}) {
         tBase = nRows <= 1 ? 0.30 : 0.07 + (ri / (nRows - 1)) * 0.45;
         tStep = nRows <= 1 ? 0.04 : 0.45 / (nRows - 1);
       } else if (sampler.isUprightPatch) {
-        // Upright front oval patches (snout/belly) grow radially outward across front convex oval (0.10 -> 0.96)
-        tBase = nRows <= 1 ? 0.50 : 0.12 + (ri / (nRows - 1)) * 0.84;
-        tStep = nRows <= 1 ? 0.05 : 0.84 / (nRows - 1);
+        // Upright front oval patches (snout/belly/beard) pack tightly from center rosette out to perimeter
+        tBase = nRows <= 1 ? 0.45 : 0.05 + (ri / (nRows - 1)) * 0.88;
+        tStep = nRows <= 1 ? 0.05 : 0.88 / (nRows - 1);
       } else {
         tBase = nRows <= 1 ? 0.5 : 0.04 + (ri / (nRows - 1)) * 0.92;
         if (sampler.rowOrderReverse) tBase = 1.0 - tBase;
@@ -7047,7 +7047,8 @@ function mountViewer3D(containerEl, project, activePartIndex = 0, onSelectPart =
           ir.restInst.rz,
           { ...(ir.restInst.extra || {}), inset: 0.13 }
         );
-        const coreGeo = buildQuadsBufferGeometry(coreQuads, centerY, ir.part, ir.part.color_hex, 0.18, false);
+        const coreFactor = ir.part.shape === "flat_disc" ? 0.62 : 0.24;
+        const coreGeo = buildQuadsBufferGeometry(coreQuads, centerY, ir.part, ir.part.color_hex, coreFactor, false);
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         coreMesh.userData.instIdx = instIdx;
         coreGroup.add(coreMesh);
